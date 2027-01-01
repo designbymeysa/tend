@@ -137,3 +137,16 @@
 .d-set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px;align-items:start}
 .d-set .group{display:flex;flex-direction:column;gap:8px}
 @media (max-width:1300px){.d-plan{grid-template-columns:minmax(0,1fr)}.d-reflect{grid-template-columns:minmax(0,1fr)}}
+
+/* collapsible sidebar */
+.d-side{transition:width .25s var(--ease-out),padding .25s var(--ease-out)}
+.d-brand{position:relative;justify-content:flex-start}
+.d-collapse{margin-left:auto;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--text-muted);flex:none;transition:background-color .2s ease,color .2s ease}
+.d-collapse:hover{background:rgba(27,26,25,.06);color:var(--text-primary)}
+.d-side.mini{width:80px;padding-left:12px;padding-right:12px}
+.d-side.mini .d-brand{flex-direction:column;height:auto;gap:10px;padding-bottom:16px;align-items:center}
+.d-side.mini .d-word,.d-side.mini .d-lbl,.d-side.mini .d-capture .lbl{display:none}
+.d-side.mini .d-collapse{margin:0}
+.d-side.mini .d-item{justify-content:center;padding:0}
+.d-side.mini .d-capture{justify-content:center}
+.desk .d-head-right .avatar{display:none}
