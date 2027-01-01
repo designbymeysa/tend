@@ -9,7 +9,7 @@ import SettingsDesk from './SettingsDesk'
 import Welcome from '../screens/Welcome'
 import { Onboarding } from '../screens/Profile'
 import { CaptureSheet, TransitionSheet } from '../components/Overlays'
-import { IconList, IconMonth, IconPlus, IconReflect, IconSettings, IconSun, IconWeek } from '../components/Icons'
+import { IconChevronLeft, IconChevronRight, IconList, IconMonth, IconPlus, IconReflect, IconSun, IconUser, IconWeek } from '../components/Icons'
 import { Group, Task, dayName, todayIso, useTend } from '../state/store'
 
 type View = 'today' | 'week' | 'month' | 'reflect' | 'plan' | 'settings'
@@ -25,6 +25,8 @@ export default function DesktopApp() {
   const [reveal, setReveal] = useState<{ group: Group; id: string; n: number }>()
   const { settings, day, setDay, mode, onboarded, finishOnboarding, openFocus } = useTend()
   const main = useRef<HTMLElement>(null)
+  const [mini, setMini] = useState(() => { try { return localStorage.getItem('tend-sidebar') === 'mini' } catch { return false } })
+  const toggleMini = () => setMini((m) => { const n = !m; try { localStorage.setItem('tend-sidebar', n ? 'mini' : 'full') } catch { /* ignore */ } return n })
 
   useEffect(() => { document.documentElement.style.setProperty('--phone-scale', '1') }, [])
   useEffect(() => { main.current?.scrollTo(0, 0) }, [view])
@@ -46,25 +48,26 @@ export default function DesktopApp() {
 
   const nav: { id: View; label: string; Icon: typeof IconSun }[] = [{ id: 'today', label: 'Today', Icon: IconSun }, { id: 'week', label: 'Week', Icon: IconWeek }, { id: 'month', label: 'Month', Icon: IconMonth }, { id: 'reflect', label: 'Reflect', Icon: IconReflect }]
   const item = (id: View, label: string, Icon: typeof IconSun, on: boolean, click: () => void) => (
-    <button key={id} className={`d-item ${on ? 'on' : ''}`} aria-current={on ? 'page' : undefined} onClick={click}><Icon size={20} />{label}</button>
+    <button key={id} className={`d-item ${on ? 'on' : ''}`} aria-current={on ? 'page' : undefined} aria-label={label} title={mini ? label : undefined} onClick={click}><Icon size={20} /><span className="d-lbl">{label}</span></button>
   )
   const profile = () => go('settings')
 
   return (
     <div className={`desk ${settings.reduceMotion ? 'reduce-motion' : ''}`}>
-      <aside className="d-side">
-        <div className="d-brand" aria-label="Tend"><img src={`${base}desktop/logo-mark.svg`} width={27} height={27} alt="" /><img src={`${base}desktop/logo-wordmark.svg`} width={53} height={21} alt="" /></div>
+      <aside className={`d-side ${mini ? 'mini' : ''}`}>
+        <div className="d-brand" aria-label="Tend"><img src={`${base}desktop/logo-mark.svg`} width={27} height={27} alt="" /><img className="d-word" src={`${base}desktop/logo-wordmark.svg`} width={53} height={21} alt="" />
+          <button className="d-collapse" onClick={toggleMini} aria-label={mini ? 'Expand sidebar' : 'Collapse sidebar'} aria-expanded={!mini} title={mini ? 'Expand sidebar' : 'Collapse sidebar'}>{mini ? <IconChevronRight size={18} /> : <IconChevronLeft size={18} />}</button></div>
         <nav className="d-nav" aria-label="Main">
           {nav.map((n) => item(n.id, n.label, n.Icon, view === n.id, () => go(n.id)))}
           <i className="d-div" />
           {item('plan', 'Plan', IconList, view === 'plan', () => go('plan'))}
         </nav>
         <i className="d-spacer" />
-        <button className="d-capture" onClick={() => setCapture({ day: view === 'today' && day >= todayIso() ? day : undefined })}>
+        <button className="d-capture" aria-label="Capture a task" title={mini ? 'Capture a task' : undefined} onClick={() => setCapture({ day: view === 'today' && day >= todayIso() ? day : undefined })}>
           <span className="fab"><IconPlus size={24} color="#fff" /></span>
           <span className="lbl"><span className="callout">Capture a task</span><span className="footnote muted">or press {isMac ? '⌘K' : 'Ctrl K'} anywhere</span></span>
         </button>
-        {item('settings', 'Settings', IconSettings, view === 'settings', () => go('settings'))}
+        {item('settings', 'Profile', IconUser, view === 'settings', () => go('settings'))}
       </aside>
 
       <main className="d-main" ref={main}>
