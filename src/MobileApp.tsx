@@ -42,7 +42,7 @@ export default function MobileApp() {
   }, [])
   useEffect(() => { if (!mode) { setPage(null); setTab('today'); setCapture(null); setTransition(false) } }, [mode])
   const profile = () => setPage('profile')
-  const endOnboarding = () => { finishOnboarding(); setReplay(false); if (location.hash) history.replaceState(null, '', location.pathname + location.search) }
+  const endOnboarding = (start?: 'sample' | 'own') => { finishOnboarding(start); setReplay(false); if (location.hash) history.replaceState(null, '', location.pathname + location.search) }
   const addFor = (d: string) => setCapture({ day: d })
   // + on the Today tab adds to the day being viewed (if it isn't in the past); elsewhere it saves for later
   // After adding, go to where the task lives so it is visible straight away

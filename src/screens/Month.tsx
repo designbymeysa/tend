@@ -53,7 +53,7 @@ export default function Month({ onProfile, onOpenDay, onAdd }: { onProfile: () =
             <IconCalendar size={16} />
             <div className="fixed-text">
               {t.due && here(t.due)
-                ? <span className="chip chip-deadline"><IconFlag size={14} color="#fff" /><span className="label-mono">DUE {dayLabel(t.due)}</span></span>
+                ? <span className="chip chip-deadline"><IconFlag size={14} color="var(--text-on-accent)" /><span className="label-mono">DUE {dayLabel(t.due)}</span></span>
                 : <span className="chip"><IconCalendar size={14} /><span className="label-mono">PLANNED {dayLabel(t.date!)} · {t.start}</span></span>}
               <p className="footnote">{t.title}</p>
             </div>

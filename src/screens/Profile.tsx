@@ -63,9 +63,7 @@ export function Settings({ onBack, backLabel = 'Profile' }: { onBack: () => void
       <h1>Settings</h1>
       <section className="group">
         {label('APPEARANCE')}
-        <div className="seg" role="radiogroup" aria-label="Appearance" style={{ marginBottom: 4 }}>
-          {themes.map(([id, name]) => <button key={id} role="radio" aria-checked={settings.theme === id} className={settings.theme === id ? 'on' : ''} onClick={() => setSetting('theme', id)}>{name}</button>)}
-        </div>
+        <div className="scard"><SettingsRow label="Appearance" value={(themes.find(([id]) => id === settings.theme) ?? themes[0])[1].toUpperCase()} onClick={() => setSetting('theme', themes[(themes.findIndex(([id]) => id === settings.theme) + 1) % themes.length][0])} /></div>
         <div className="scard"><SettingsRow label="Reduce motion" toggle={tog('reduceMotion')} /></div>
       </section>
       {canDesktop && (
@@ -102,20 +100,31 @@ export function Settings({ onBack, backLabel = 'Profile' }: { onBack: () => void
   )
 }
 
-export function Onboarding({ onDone }: { onDone: () => void }) {
-  const { settings, setSetting, capacityMin, setCapacity } = useTend()
+export function Onboarding({ onDone }: { onDone: (start?: 'sample' | 'own') => void }) {
+  const { settings, setSetting, capacityMin, setCapacity, onboarded } = useTend()
   const [step, setStep] = useState(0)
+  const [start, setStart] = useState<'sample' | 'own'>('sample')
+  const choose = !onboarded && !WELCOME_ENABLED   // first run only: pick what the app starts with
+  const done = () => onDone(choose ? start : undefined)
   const filled = [2, 4, 5][step]
   const count = settings.groups.length + (settings.custom ? 1 : 0)
   const toggle = (g: S['groups'][number]) => setSetting('groups', settings.groups.includes(g) ? settings.groups.filter((x) => x !== g) : [...settings.groups, g])
-  const forward = () => (step < 2 ? setStep(step + 1) : onDone())
+  const forward = () => (step < 2 ? setStep(step + 1) : done())
   return (
     <div className="onb">
       <div className="onb-body">
         <div className="onb-top">
           <div className="steps" role="progressbar" aria-valuemin={1} aria-valuemax={5} aria-valuenow={filled} aria-label="Setup progress">{[1, 2, 3, 4, 5].map((i) => <i key={i} className={i <= filled ? 'on' : ''} />)}</div>
-          <button className="callout" style={{ color: 'var(--text-secondary)' }} onClick={onDone}>Skip</button>
+          <button className="callout" style={{ color: 'var(--text-secondary)' }} onClick={done}>Skip</button>
         </div>
+        {choose && (
+          <div className="startwith" role="radiogroup" aria-label="Start with">
+            <span className="label-mono-sm muted">START WITH</span>
+            <div className="seg">
+              {([['sample', 'Sample tasks'], ['own', 'My own tasks']] as const).map(([id, name]) => <button key={id} role="radio" aria-checked={start === id} className={start === id ? 'on' : ''} onClick={() => setStart(id)}>{name}</button>)}
+            </div>
+          </div>
+        )}
         <span style={{ height: 8, flex: 'none' }} />
         {step === 0 && (<>
           <h2 className="title1">What would you like to tend?</h2>
@@ -138,7 +147,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
       <div className="onb-foot">
         <button className="btn primary" onClick={forward}>Next</button>
         {step === 1 && <button className="btn quiet" onClick={() => setStep(0)}><IconChevronLeft size={20} /> Back</button>}
-        {step === 2 && <button className="btn quiet" onClick={onDone}>Decide later</button>}
+        {step === 2 && <button className="btn quiet" onClick={done}>Decide later</button>}
       </div>
     </div>
   )

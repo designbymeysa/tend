@@ -18,10 +18,38 @@
   --depth-inset:inset 0 1.5px 3px rgba(27,26,25,.08),inset 0 -1px 1px rgba(255,255,255,.55);
   --depth-selected:0 1px 0 rgba(27,26,25,.22),0 2px 1.5px rgba(27,26,25,.05),inset 0 1px 1px rgba(255,255,255,.12),inset 0 -1px 2px rgba(0,0,0,.25);
   --elevation-floating:0 8px 24px rgba(23,23,23,.22);
+  --bg-outer:#ebe8e0; --knob:#fff; --hl:rgba(255,255,255,.55);
+  --w70:rgba(255,255,255,.7); --w75:rgba(255,255,255,.75); --w95:rgba(255,255,255,.95);
+  --glass-bg:linear-gradient(160deg,rgba(255,255,255,.72),rgba(255,255,255,.46)); --glass-edge:rgba(255,255,255,.75); --glass-hl:rgba(255,255,255,.9);
+  --scrim:rgba(27,26,25,.22); --opt-sel:rgba(236,232,255,.85); --fade:248,246,240;
+  --note-fold:linear-gradient(225deg,#e9e6de 50%,#fff 50%,#f4f2ec);
+  color-scheme:light;
+}
+:root[data-theme=dark]{
+  --bg-canvas:#161514; --bg-surface:#211f1d; --bg-surface-muted:#2a2825; --bg-glass:rgba(34,32,30,.88);
+  --text-primary:#f3f0e9; --text-secondary:#c9c5bd; --text-muted:#9c988f; --text-disabled:#625f59; --text-on-accent:#1b1a19;
+  --border-subtle:#2d2b28; --border-default:#3a3733;
+  --accent-default:#ece8e0; --accent-track:#2d2b28; --accent-subtle:#2c2846; --accent-highlight:#34312d; --brand-sprout:#a99bf5;
+  --status-done:#ece8e0; --task-past-bg:#1d1b19; --task-past-icon-bg:#4a4742;
+  --group-work-bg:#1f3347; --group-work-strong:#5aa2e6; --group-work-text:#a9d2fb;
+  --group-study-bg:#1b3a2f; --group-study-strong:#4fbf90; --group-study-text:#a8e8cc;
+  --group-personal-bg:#432536; --group-personal-strong:#e070ad; --group-personal-text:#f7b9da;
+  --group-lifestyle-bg:#403818; --group-lifestyle-strong:#d4b23a; --group-lifestyle-text:#f1d878;
+  --depth-raised-small:0 1px 0 rgba(0,0,0,.5),0 2px 3px rgba(0,0,0,.2),inset 0 1px 1px rgba(255,255,255,.06),inset 0 -1px 2px rgba(0,0,0,.2);
+  --depth-card:0 2px 0 rgba(0,0,0,.45),0 4px 8px rgba(0,0,0,.25),inset 0 1.5px 1px rgba(255,255,255,.06),inset 0 -2px 3px rgba(0,0,0,.2);
+  --depth-inset:inset 0 1.5px 3px rgba(0,0,0,.45),inset 0 -1px 1px rgba(255,255,255,.05);
+  --depth-selected:0 1px 0 rgba(0,0,0,.5),0 2px 2px rgba(0,0,0,.25),inset 0 1px 1px rgba(255,255,255,.5),inset 0 -1px 2px rgba(0,0,0,.12);
+  --elevation-floating:0 8px 24px rgba(0,0,0,.5);
+  --bg-outer:#0d0c0b; --knob:#f3f0e9; --hl:rgba(255,255,255,.06);
+  --w70:rgba(255,255,255,.07); --w75:rgba(255,255,255,.12); --w95:rgba(34,32,30,.96);
+  --glass-bg:linear-gradient(160deg,rgba(44,42,39,.78),rgba(30,28,26,.6)); --glass-edge:rgba(255,255,255,.1); --glass-hl:rgba(255,255,255,.08);
+  --scrim:rgba(0,0,0,.5); --opt-sel:rgba(120,104,210,.3); --fade:22,21,20;
+  --note-fold:linear-gradient(225deg,#3a3733 50%,#4a4742 50%,#2a2825);
+  color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body,#root{height:100%}
-body{background:#ebe8e0;font-family:var(--font-sans);color:var(--text-primary);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg-outer);font-family:var(--font-sans);color:var(--text-primary);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
 .mono{font-family:var(--font-mono);text-transform:uppercase}
 .label-mono{font-family:var(--font-mono);font-weight:500;font-size:11px;line-height:14px;letter-spacing:.88px;text-transform:uppercase}

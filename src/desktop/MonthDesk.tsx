@@ -1,12 +1,14 @@
 import { useState } from 'react'
+import { dropTask } from '../lib/dnd'
 import { ProfileButton } from '../components/ui'
 import { IconCalendar, IconChevronLeft, IconChevronRight, IconFlag } from '../components/Icons'
-import { commitments, iso, todayIso, useTasks } from '../state/store'
+import { commitments, iso, todayIso, useTasks, useTend } from '../state/store'
 
 const WD = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN']
 
 /** Month at a glance: deadlines and timed commitments only, at most two per day, plus a dot when focus is planned. Never a task list. */
 export default function MonthDesk({ onProfile, onOpenDay }: { onProfile: () => void; onOpenDay: (day: string) => void }) {
+  const updateTask = useTend((s) => s.updateTask)
   const tasks = useTasks().filter((t) => !t.done)
   const [off, setOff] = useState(0)
   const now = new Date(), first = new Date(now.getFullYear(), now.getMonth() + off, 1), y = first.getFullYear(), m = first.getMonth()
@@ -37,7 +39,7 @@ export default function MonthDesk({ onProfile, onOpenDay }: { onProfile: () => v
         {weeks.flat().map((d) => {
           const id = iso(d), out = d.getMonth() !== m, isToday = id === today, items = out ? [] : itemsFor(id), planned = !out && tasks.some((t) => t.date === id)
           return (
-            <button key={id} role="gridcell" className={`d-mday ${isToday ? 'today' : ''} ${out ? 'out' : ''}`} onClick={() => onOpenDay(id)} aria-current={isToday ? 'date' : undefined}
+            <button key={id} role="gridcell" className={`d-mday ${isToday ? 'today' : ''} ${out ? 'out' : ''}`} {...dropTask((tid) => updateTask(tid, { date: id }))} onClick={() => onOpenDay(id)} aria-current={isToday ? 'date' : undefined}
               aria-label={`${d.toLocaleString('en', { month: 'long' })} ${d.getDate()}${isToday ? ', today' : ''}${planned ? ', focus planned' : ''}. Open in Week`}>
               <span className="top"><span className={`num callout ${isToday ? 'badge' : ''}`}>{d.getDate()}</span><i className="sp" />{planned && <i className="pdot" />}</span>
               {(items.length > 2 ? items.slice(0, 1) : items).map((it, i) => <span key={i} className="it footnote">{it.kind === 'due' ? <IconFlag size={12} /> : <IconCalendar size={12} />}<span>{it.text}</span></span>)}
