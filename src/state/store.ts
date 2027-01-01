@@ -91,7 +91,7 @@ type State = {
   startScenario: (m: 'new' | 'demo') => void; leaveScenario: () => void
   seededOn: string | null   // the day the sample week was last planned around
   rollDay: () => void       // call when the date may have changed: re-anchors the sample week to the real today
-  finishOnboarding: (start?: 'sample' | 'own') => void; reset: () => void
+  finishOnboarding: (start?: 'sample' | 'own') => void; replayOnboarding: () => void; reset: () => void
 }
 /** Flip to true to bring back the first screen that asks to try Tend as a new user or with a sample week. */
 export const WELCOME_ENABLED = false
@@ -152,6 +152,7 @@ export const useTend = create<State>((set, get) => {
     setCapacityFor: (day, m) => save((s) => { const next = { ...s.capacityByDay }; if (m === null) delete next[day]; else next[day] = m; return { capacityByDay: next } }),
     setSessionMin: (sessionMin) => save(() => ({ sessionMin })),
     setSetting: (k, v) => save((s) => ({ settings: { ...s.settings, [k]: v } })),
+    replayOnboarding: () => save(() => ({ onboarded: false })),
     finishOnboarding: (start) => save(() => start === 'own'
       ? { onboarded: true, mode: 'new' as const, tasks: [], seededOn: null, focusId: null, focusOpen: false, remaining: 45 * 60 }
       : { onboarded: true }),
