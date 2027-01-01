@@ -38,7 +38,7 @@ export default function Today({ onProfile, onAdd }: { onProfile: () => void; onA
           {!past && <CapacityBar title={isToday ? "Today's capacity" : `Capacity for ${name}`} used={used} total={total} fmt={fmtDur} onEdit={() => setCapOpen(true)} />}
           <section className="stack" key={day}>
             <SectionHeader title={isToday ? 'Focus for today' : past ? `From ${name}` : `Planned for ${name}`} aside={mine.length ? `${mine.length} ${past ? (mine.length === 1 ? 'task' : 'tasks') : 'picked'}` : undefined} />
-            {list.length ? list.map(card) : <p className="footnote muted">{past ? 'Nothing was planned that day.' : isToday ? 'Nothing picked yet. Add something small, or bring one over from Plan.' : 'Nothing planned yet. This day is wide open.'}</p>}
+            {list.length ? list.map(card) : <p className="footnote muted">{past ? 'Nothing was planned that day.' : isToday ? 'Nothing picked yet.' : 'Nothing planned yet.'}</p>}
             {!past && <button className="add-row callout" onClick={() => onAdd(day)}><IconPlus size={18} /> Add a task for {isToday ? 'today' : name}</button>}
           </section>
           {isToday && waiting.length > 0 && (
@@ -47,7 +47,7 @@ export default function Today({ onProfile, onAdd }: { onProfile: () => void; onA
               {waiting.map((t) => <TaskCard key={t.id} task={t} onOpen={() => setSheet(t.id)} onToggle={() => setSheet(t.id)} />)}
             </section>
           )}
-          {isToday && later > 0 && <p className="callout muted">{later} more {later === 1 ? 'task is' : 'tasks are'} saved for later, out of sight.</p>}
+          {isToday && later > 0 && <p className="callout muted">{later} saved for later.</p>}
         </>
       ) : (
         <Timeline day={day} tasks={mine} onOpen={open} />
@@ -92,7 +92,6 @@ export function Timeline({ day, tasks, onOpen }: { day: string; tasks: TaskView[
           {placed.map((t) => <TimelineBlock key={t.id} t={t} y={y} remaining={remaining} onOpen={onOpen} onMove={(start) => updateTask(t.id, { start })} />)}
           {nowVisible && <div className="now" style={{ top: y(nowM) - 6 }}><span className="label-mono-sm">{fromMin(nowM)}</span><i /><b /></div>}
         </div>
-        <p className="footnote muted">Drag a task to move it (press and hold first on a phone), or tap it for more. Calendar events here are samples.</p>
       </section>
     </>
   )

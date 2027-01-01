@@ -5,10 +5,8 @@ import { Group, addDays, fmtDur, parseIso, todayIso, useTasks, weekday } from '.
 
 const GROUPS: Group[] = ['work', 'study', 'personal', 'lifestyle', 'none']
 
-export default function Reflect({ onProfile }: { onProfile: () => void }) {
+export function useReflectData() {
   const tasks = useTasks()
-  const [sheet, setSheet] = useState<string | null>(null)
-  const [showDone, setShowDone] = useState(false)
   const today = todayIso(), days = Array.from({ length: 7 }, (_, i) => addDays(today, i - 6))
   const done = tasks.filter((t) => t.done && t.doneOn && t.doneOn >= days[0] && t.doneOn <= today).sort((a, b) => b.doneOn!.localeCompare(a.doneOn!))
   const sum = (list: typeof tasks) => list.reduce((a, t) => a + t.effort, 0)
@@ -22,10 +20,17 @@ export default function Reflect({ onProfile }: { onProfile: () => void }) {
   const n = (c: number) => `${c} ${c === 1 ? 'task' : 'tasks'}`
   const a = parseIso(days[0]), b = parseIso(today)
   const restNote = rest === 0 ? 'Focus every day this week. Remember to rest too.' : rest === 1 ? `${parseIso(days[perDay.indexOf(0)]).toLocaleDateString('en', { weekday: 'long' })} was a rest day. That counts too.` : `${rest} rest days this week. They count too.`
+  return { tasks, days, today, done, total, perDay, peak, byGroup, themes, decisions, ahead, saved, n, a, b, restNote }
+}
+
+export default function Reflect({ onProfile }: { onProfile: () => void }) {
+  const { days, done, total, perDay, peak, byGroup, decisions, ahead, saved, n, a, b, restNote, themes } = useReflectData()
+  const [sheet, setSheet] = useState<string | null>(null)
+  const [showDone, setShowDone] = useState(false)
 
   return (
     <div className="screen roomy">
-      <PageHeader title="Reflect" sub="A quiet look back at the week. Decide what comes with you." onProfile={onProfile} />
+      <PageHeader title="Reflect"  onProfile={onProfile} />
       <section className="sec" style={{ gap: 22 }}>
         <SectionHeader title="Your week" />
         <div className="note" style={{ padding: 20, gap: 16 }}>
@@ -36,7 +41,6 @@ export default function Reflect({ onProfile }: { onProfile: () => void }) {
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}><span className="label-mono-sm muted">MAIN THEMES</span><span className="callout">{themes || 'Nothing finished yet'}</span></div>
         </div>
-        <p className="footnote muted" style={{ textAlign: 'center' }}>No scores or streaks, just where your time went.</p>
       </section>
 
       <section className="sec" style={{ gap: 14 }}>
@@ -54,7 +58,6 @@ export default function Reflect({ onProfile }: { onProfile: () => void }) {
           <div className="days" role="img" aria-label={`Focus per day: ${days.map((d, i) => `${weekday(d)} ${fmtDur(perDay[i])}`).join(', ')}`}>
             {days.map((d, i) => <div key={d} className="day"><div className="bar">{perDay[i] > 0 && <i style={{ height: Math.max(30, (perDay[i] / peak) * 76) }} />}</div><span className="label-mono-sm muted">{weekday(d)}</span></div>)}
           </div>
-          <p className="footnote" style={{ color: 'var(--text-secondary)' }}>{restNote}</p>
         </div>
       </section>
 
@@ -74,10 +77,10 @@ export default function Reflect({ onProfile }: { onProfile: () => void }) {
         <SectionHeader title="This week" />
         <div className="notes-row">
           <button className="note sm" onClick={() => setShowDone(!showDone)} aria-expanded={showDone}>
-            <span className="label-mono-sm muted">COMPLETED THIS WEEK</span><span className="title1">{n(done.length)}</span><span className="footnote muted">{showDone ? 'Tap to hide them' : 'Tap to show them'}</span>
+            <span className="label-mono-sm muted">COMPLETED THIS WEEK</span><span className="title1">{n(done.length)}</span>
           </button>
-          <div className="note sm"><span className="label-mono-sm muted">PLANNED AHEAD</span><span className="title1">{n(ahead)}</span><span className="footnote muted">Waiting on their day</span></div>
-          <div className="note sm"><span className="label-mono-sm muted">SAVED FOR LATER</span><span className="title1">{n(saved)}</span><span className="footnote muted">No date, no pressure</span></div>
+          <div className="note sm"><span className="label-mono-sm muted">PLANNED AHEAD</span><span className="title1">{n(ahead)}</span></div>
+          <div className="note sm"><span className="label-mono-sm muted">SAVED FOR LATER</span><span className="title1">{n(saved)}</span></div>
         </div>
         {showDone && (done.length ? done.map((t) => <TaskCard key={t.id} task={t} onOpen={() => setSheet(t.id)} />) : <p className="footnote muted">Nothing finished in the last 7 days yet.</p>)}
       </section>
@@ -85,7 +88,6 @@ export default function Reflect({ onProfile }: { onProfile: () => void }) {
       {decisions.length > 0 && (
         <section className="sec">
           <SectionHeader title="Needs a decision" aside={n(decisions.length)} />
-          <p className="footnote muted">No rush. These wait until you decide.</p>
           {decisions.map((t) => <TaskCard key={t.id} task={t} onOpen={() => setSheet(t.id)} onToggle={() => setSheet(t.id)} />)}
         </section>
       )}

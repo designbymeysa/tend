@@ -89,7 +89,7 @@ export function CaptureSheet({ onClose, day, onAdded }: { onClose: () => void; d
   }
   return (
     <Sheet onClose={onClose} label="Capture a task">
-      <SheetHeader eyebrow="NEW TASK" title="What's on your mind?" sub="Just type it. We'll work out the rest." />
+      <SheetHeader eyebrow="NEW TASK" title="What's on your mind?" />
       <input className="capture-input" autoFocus value={text} placeholder="e.g. Slides for client tmrw ~2h due fri" onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && add()} aria-label="Task" />
       {(p.effort || p.due || (p.time && !at)) && (
         <Field label="UNDERSTOOD AS">
@@ -136,8 +136,7 @@ export function TaskSheet({ id, onClose }: { id: string; onClose: () => void }) 
       <div className="sheet-head">
         <span className="label-mono">{eyebrow}</span>
         <input className="title-input" value={task.title} onChange={(e) => up({ title: e.target.value })} onBlur={(e) => !e.target.value.trim() && up({ title: 'Untitled task' })} aria-label="Task name" />
-        {status === 'decision' && <p className="footnote" style={{ color: 'var(--text-secondary)' }}>Not late, just waiting. Bring it along, move it, or let it go.</p>}
-      </div>
+        </div>
       <div className="actions">
         {!task.done && <button className="btn primary" onClick={() => { onClose(); openFocus(id) }}><IconPlay size={18} color="#fff" /> {focusId === id ? 'Resume focus' : 'Start focus'}</button>}
         <button className="btn" onClick={() => { toggleDone(id); onClose() }}><IconCheck size={18} /> {task.done ? 'Not done' : 'Done'}</button>
@@ -180,7 +179,6 @@ export function FocusSheet({ onClose, onPause }: { onClose: () => void; onPause:
         <button className="round white" aria-label="Mark as done" onClick={finish}><IconCheck size={28} /></button>
         <button className="round ink" aria-label="Pause" onClick={onPause}><IconPause size={28} color="#fff" /></button>
       </div>
-      <p className="footnote muted" style={{ textAlign: 'center' }}>Stopping early opens your options, never a "late" label.</p>
     </Sheet>
   )
 }
@@ -200,7 +198,7 @@ export function TransitionSheet({ onClose }: { onClose: () => void }) {
   const confirm = () => { if (focusId) applyChoice(focusId, choice); onClose() }
   return (
     <Sheet onClose={onClose} label="What feels right next">
-      <SheetHeader eyebrow={`${spent} MIN OF FOCUS · PAUSED`} title="Paused here. What feels right next?" sub="Nothing is lost. Pick whatever fits the rest of your day." />
+      <SheetHeader eyebrow={`${spent} MIN OF FOCUS · PAUSED`} title="Paused here. What feels right next?" />
       <div className="options" role="radiogroup">
         {OPTIONS.map((o) => <OptionRow key={o.id} icon={o.icon} title={o.title} sub={o.sub} selected={choice === o.id} onClick={() => setChoice(o.id)} />)}
       </div>
@@ -218,7 +216,7 @@ export function CapacitySheet({ day, onClose }: { day: string; onClose: () => vo
   const isToday = day === todayIso()
   return (
     <Sheet onClose={onClose} label="Change capacity for this day">
-      <SheetHeader eyebrow={isToday ? 'JUST FOR TODAY' : `JUST FOR ${dayName(day).toUpperCase()}`} title={isToday ? 'How much room is there today?' : 'How much room is there that day?'} sub="This only changes this one day. Your usual amount stays in your profile." />
+      <SheetHeader eyebrow={isToday ? 'JUST FOR TODAY' : `JUST FOR ${dayName(day).toUpperCase()}`} title={isToday ? 'How much room is there today?' : 'How much room is there that day?'} />
       <CapacitySlider value={Math.min(480, Math.max(60, total))} onChange={(m) => setCapacityFor(day, m)} />
       <button className="btn primary" onClick={onClose}>Done</button>
       {total !== capacityMin && <button className="link" onClick={() => setCapacityFor(day, null)}>Back to my usual {fmtDur(capacityMin)}</button>}

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ProfileButton, Sticky } from '../components/ui'
+import { ProfileButton } from '../components/ui'
 import { IconCalendar, IconChevronLeft, IconChevronRight, IconFlag } from '../components/Icons'
 import { commitments, iso, todayIso, useTasks } from '../state/store'
 
@@ -27,12 +27,8 @@ export default function MonthDesk({ onProfile, onOpenDay }: { onProfile: () => v
             <button className="week-step" aria-label="Previous month" onClick={() => setOff(off - 1)}><IconChevronLeft size={18} /></button>
             {off !== 0 && <button className="pill-btn label-mono" onClick={() => setOff(0)}>This month</button>}
             <button className="week-step" aria-label="Next month" onClick={() => setOff(off + 1)}><IconChevronRight size={18} /></button></div>
-          <p className="sub">Deadlines and commitments only, never task lists.</p>
         </div>
         <div className="d-head-right">
-          <div className="stage-notes" style={{ width: 300, height: 116 }}>
-            <Sticky id="desk-tip" group="personal" tag="TIP" text="A dot means focus is planned. Click a day to open it in Week." rot={-2} style={{ left: 8, top: 10, width: 280 }} />
-          </div>
           <ProfileButton onClick={onProfile} />
         </div>
       </header>

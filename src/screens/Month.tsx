@@ -45,7 +45,7 @@ export default function Month({ onProfile, onOpenDay, onAdd }: { onProfile: () =
           </div>
         ))}
       </div>
-      {sel ? <DayPanel key={sel} day={sel} onOpenDay={onOpenDay} onAdd={onAdd} onOpen={setSheet} onToggle={toggleDone} all={all} /> : <p className="footnote muted" style={{ textAlign: 'center', marginTop: -8 }}>Tap a day to see what is planned for it.</p>}
+      {sel ? <DayPanel key={sel} day={sel} onOpenDay={onOpenDay} onAdd={onAdd} onOpen={setSheet} onToggle={toggleDone} all={all} /> : null}
       <section className="sec" style={{ gap: 8 }}>
         <span className="label-mono" style={{ color: 'var(--text-secondary)' }}>FIXED DATES THIS MONTH</span>
         {fixed.length ? fixed.map((t) => (
@@ -86,7 +86,7 @@ function DayPanel({ day, all, onOpen, onToggle, onAdd, onOpenDay }: { day: strin
   return (
     <section className="sec day-panel" aria-label={`Tasks for ${dayName(day)}`}>
       <SectionHeader title={dayName(day)} aside={list.length ? `${list.length} ${list.length === 1 ? 'task' : 'tasks'}${past ? '' : ` · ${fmtDur(used)} of ${fmtDur(total)}`}` : undefined} />
-      {list.length ? list.map((t) => <TaskCard key={t.id} task={t} onOpen={() => onOpen(t.id)} onToggle={() => onToggle(t.id)} />) : <p className="footnote muted">{past ? 'Nothing was planned that day.' : 'Nothing planned yet. This day is wide open.'}</p>}
+      {list.length ? list.map((t) => <TaskCard key={t.id} task={t} onOpen={() => onOpen(t.id)} onToggle={() => onToggle(t.id)} />) : <p className="footnote muted">{past ? 'Nothing was planned that day.' : 'Nothing planned yet.'}</p>}
       {due.length > 0 && <p className="footnote muted">Deadline today: {due.map((t) => t.title).join(', ')}</p>}
       {!past && <button className="add-row callout" onClick={() => onAdd(day)}><IconPlus size={18} /> Add a task for {dayName(day).toLowerCase()}</button>}
       <button className="link" onClick={() => onOpenDay(day)}>Open {dayName(day).toLowerCase()} in Today view →</button>

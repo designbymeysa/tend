@@ -13,7 +13,7 @@ Every visit starts with a splash showing the Tend logo.
 - **On a phone** (or any window narrower than 1100px) it is a quick splash, then the mobile app.
 - **On a desktop-sized window** it asks whether to continue in **desktop mode** or **mobile mode**. Desktop mode is the laptop layout from Figma: a sidebar, a wide Today with a live focus pane, Week, and a Month grid. Mobile mode shows the phone-sized app in a phone-shaped frame. Your choice is remembered, and you can switch any time in Settings. `Ctrl K` / `⌘K` opens Capture in desktop mode.
 
-Desktop Plan, Reflect, Profile and Settings reuse the mobile screens inside the desktop shell, because the Figma file has no laptop designs for them yet.
+Desktop Plan, Reflect and Settings (which also holds the profile) are laid out for wide screens; the Figma file has no laptop designs for them, so they are built from the mobile screens and the desktop styles.
 
 ## What you can do
 

@@ -46,7 +46,7 @@ export default function FocusPane({ onStop, onStart }: { onStop: () => void; onS
       ) : next ? (
         <button className="btn primary d-start" onClick={() => onStart(next.id)}><IconPlay size={18} color="#fff" /> Start focus</button>
       ) : null}
-      <p className="footnote d-focus-note">{task ? 'Only this task is in view while the session runs. Stopping early opens the transition options, never a “late” label.' : next ? `Next up: ${next.title}. Only one task is in view while a session runs.` : 'Nothing is planned for today. Add a task and start a session when you are ready.'}</p>
+      {!task && next && <p className="footnote d-focus-note">Next up: {next.title}</p>}
     </section>
   )
 }
