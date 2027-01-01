@@ -22,7 +22,7 @@
   --w70:rgba(255,255,255,.7); --w75:rgba(255,255,255,.75); --w95:rgba(255,255,255,.95);
   --glass-bg:linear-gradient(160deg,rgba(255,255,255,.72),rgba(255,255,255,.46)); --glass-edge:rgba(255,255,255,.75); --glass-hl:rgba(255,255,255,.9);
   --scrim:rgba(27,26,25,.22); --opt-sel:rgba(236,232,255,.85); --fade:248,246,240;
-  --note-fold:linear-gradient(225deg,#e9e6de 50%,#fff 50%,#f4f2ec);
+  --note-fold:linear-gradient(225deg,transparent 50%,#fff 50%,#f4f2ec);
   color-scheme:light;
 }
 :root[data-theme=dark]{
@@ -44,7 +44,7 @@
   --w70:rgba(255,255,255,.07); --w75:rgba(255,255,255,.12); --w95:rgba(34,32,30,.96);
   --glass-bg:linear-gradient(160deg,rgba(44,42,39,.78),rgba(30,28,26,.6)); --glass-edge:rgba(255,255,255,.1); --glass-hl:rgba(255,255,255,.08);
   --scrim:rgba(0,0,0,.5); --opt-sel:rgba(120,104,210,.3); --fade:22,21,20;
-  --note-fold:linear-gradient(225deg,#3a3733 50%,#4a4742 50%,#2a2825);
+  --note-fold:linear-gradient(225deg,transparent 50%,#4a4742 50%,#2a2825);
   color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0;padding:0}
