@@ -14,7 +14,7 @@ export function TabBar({ active, onChange, onCapture }: { active: Tab; onChange:
           </button>
         ))}
       </div>
-      <button className="capture" onClick={onCapture} aria-label="Capture a task"><IconPlus size={26} color="#fff" /></button>
+      <button className="capture" onClick={onCapture} aria-label="Capture a task"><IconPlus size={26} color="var(--text-on-accent)" /></button>
     </nav>
   )
 }

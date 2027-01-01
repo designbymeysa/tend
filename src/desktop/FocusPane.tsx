@@ -25,7 +25,7 @@ export default function FocusPane({ onStop, onStart }: { onStop: () => void; onS
   return (
     <section className="d-focus" aria-label="Focus session">
       <div className="d-focus-head label-mono">
-        <span style={{ color: 'var(--accent-text,#1b1a19)' }}>FOCUS SESSION</span>
+        <span style={{ color: 'var(--text-primary)' }}>FOCUS SESSION</span>
         {settings.holdNotifications && <span className="muted">NOTIFICATIONS HELD</span>}
       </div>
       <div className={`d-ring ${task && running ? 'breathing' : ''}`} style={{ ['--gb' as string]: g ? g.bg : 'var(--bg-surface-muted)' }} role={task ? 'timer' : undefined} aria-label={task ? `${clock(elapsed)} focused on ${task.title}` : undefined}>
@@ -44,7 +44,7 @@ export default function FocusPane({ onStop, onStart }: { onStop: () => void; onS
           <button className="d-ghost" onClick={() => toggleDone(task.id)}><IconCheck size={20} /> Done</button>
         </div>
       ) : next ? (
-        <button className="btn primary d-start" onClick={() => onStart(next.id)}><IconPlay size={18} color="#fff" /> Start focus</button>
+        <button className="btn primary d-start" onClick={() => onStart(next.id)}><IconPlay size={18} color="var(--text-on-accent)" /> Start focus</button>
       ) : null}
       {!task && next && <p className="footnote d-focus-note">Next up: {next.title}</p>}
     </section>

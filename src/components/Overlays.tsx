@@ -96,14 +96,14 @@ export function CaptureSheet({ onClose, day, onAdded }: { onClose: () => void; d
           <div className="chips">
             {p.effort && <span className="chip chip-soft"><IconSparkle size={14} /><span className="label-mono">{effortLabel(p.effort)}</span></span>}
             {p.time && !at && <span className="chip chip-soft"><IconClock size={14} /><span className="label-mono">AT {p.time}</span></span>}
-            {p.due && <span className="chip chip-deadline"><IconFlag size={14} color="#fff" /><span className="label-mono">DUE {dayLabel(p.due)}</span></span>}
+            {p.due && <span className="chip chip-deadline"><IconFlag size={14} color="var(--text-on-accent)" /><span className="label-mono">DUE {dayLabel(p.due)}</span></span>}
           </div>
         </Field>
       )}
       <Field label="WHEN"><DayPicker label="When" none="Whenever" value={date} onChange={(v) => setWhen({ v })} /></Field>
       {date && <Field label="TIME OF DAY"><TimePicker value={start} onChange={(v) => setAt({ v })} /></Field>}
       <Field label="GROUP"><GroupPicker value={group} onChange={setGroup} /></Field>
-      <button className="btn primary" disabled={!text.trim()} onClick={add}><IconPlus size={18} color="#fff" /> Add task</button>
+      <button className="btn primary" disabled={!text.trim()} onClick={add}><IconPlus size={18} color="var(--text-on-accent)" /> Add task</button>
       <button className="link" onClick={onClose}>Not now</button>
     </Sheet>
   )
@@ -138,7 +138,7 @@ export function TaskSheet({ id, onClose }: { id: string; onClose: () => void }) 
         <input className="title-input" value={task.title} onChange={(e) => up({ title: e.target.value })} onBlur={(e) => !e.target.value.trim() && up({ title: 'Untitled task' })} aria-label="Task name" />
         </div>
       <div className="actions">
-        {!task.done && <button className="btn primary" onClick={() => { onClose(); openFocus(id) }}><IconPlay size={18} color="#fff" /> {focusId === id ? 'Resume focus' : 'Start focus'}</button>}
+        {!task.done && <button className="btn primary" onClick={() => { onClose(); openFocus(id) }}><IconPlay size={18} color="var(--text-on-accent)" /> {focusId === id ? 'Resume focus' : 'Start focus'}</button>}
         <button className="btn" onClick={() => { toggleDone(id); onClose() }}><IconCheck size={18} /> {task.done ? 'Not done' : 'Done'}</button>
       </div>
       <div className="scard">
@@ -177,7 +177,7 @@ export function FocusSheet({ onClose, onPause }: { onClose: () => void; onPause:
       <p className="headline" style={{ textAlign: 'center' }}>{task.title}</p>
       <div className="round-row">
         <button className="round white" aria-label="Mark as done" onClick={finish}><IconCheck size={28} /></button>
-        <button className="round ink" aria-label="Pause" onClick={onPause}><IconPause size={28} color="#fff" /></button>
+        <button className="round ink" aria-label="Pause" onClick={onPause}><IconPause size={28} color="var(--text-on-accent)" /></button>
       </div>
     </Sheet>
   )

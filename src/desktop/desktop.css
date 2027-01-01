@@ -7,7 +7,7 @@
 .d-brand{display:flex;align-items:center;gap:5px;height:46px;padding-bottom:20px;box-sizing:content-box}
 .d-nav{display:flex;flex-direction:column;gap:6px}
 .d-item{display:flex;align-items:center;gap:12px;width:100%;height:44px;padding:0 12px;border-radius:var(--radius-md);font:500 15px/20px var(--font-sans);color:var(--text-secondary);text-align:left;transition:background-color .2s ease,color .2s ease,transform .18s var(--ease-out)}
-.d-item:hover:not(.on){background:rgba(27,26,25,.045)}
+.d-item:hover:not(.on){background:var(--accent-highlight)}
 .d-item.on{background:var(--accent-highlight);color:var(--text-primary);box-shadow:var(--depth-raised-small)}
 .d-item:active{transform:scale(.98)}
 .d-div{display:block;height:1px;background:var(--border-subtle);margin:2px 0}
@@ -34,7 +34,7 @@
 /* today */
 .d-panes{display:flex;gap:32px;align-items:flex-start}
 .d-left{flex:1;min-width:0;display:flex;flex-direction:column;gap:24px}
-.d-left .viewswitch{width:280px;max-width:100%}
+.d-left .viewswitch{width:100%}
 .d-right{width:clamp(320px,28vw,400px);flex:none;display:flex;flex-direction:column;gap:24px;position:sticky;top:0}
 .d-sec{display:flex;flex-direction:column;gap:12px}
 .d-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
@@ -69,7 +69,7 @@
 .d-dayhead{display:flex;flex-direction:column;gap:8px;padding-bottom:4px;text-align:left;width:100%}
 .d-dayhead .top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
 .d-dayhead .dn{display:inline-flex;align-items:center;gap:6px}
-.d-dayhead .dn.is-today{background:var(--accent-default);color:#fff;padding:4px 10px;border-radius:999px}
+.d-dayhead .dn.is-today{background:var(--accent-default);color:var(--text-on-accent);padding:4px 10px;border-radius:999px}
 .d-dayhead .cap{color:var(--text-secondary);text-align:right;flex:1}
 .d-mini{display:flex;gap:2px;height:6px;border-radius:3px;background:var(--accent-track);overflow:hidden}
 .d-mini i{display:block;height:100%;border-radius:3px;background:var(--accent-default);transition:width .5s var(--ease-out)}
@@ -95,7 +95,7 @@
 .d-mday.today{background:var(--accent-subtle)}
 .d-mday.out{background:transparent;box-shadow:none;color:var(--text-disabled)}
 .d-mday .top{display:flex;align-items:center;gap:6px}.d-mday .sp{flex:1}
-.d-mday .num.badge{background:var(--accent-default);color:#fff;padding:2px 8px;border-radius:999px}
+.d-mday .num.badge{background:var(--accent-default);color:var(--text-on-accent);padding:2px 8px;border-radius:999px}
 .d-mday .pdot{width:6px;height:6px;border-radius:50%;background:var(--accent-default)}
 .d-mday .it{display:flex;align-items:center;gap:4px;min-width:0;color:var(--text-secondary);line-height:18px}
 .d-mday .it>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.d-mday .it svg{flex:none}
@@ -150,3 +150,13 @@
 .d-side.mini .d-item{justify-content:center;padding:0}
 .d-side.mini .d-capture{justify-content:center}
 .desk .d-head-right .avatar{display:none}
+
+/* dark mode: the wordmark is dark ink, flip it */
+:root[data-theme=dark] .d-word,:root[data-theme=dark] .logo-stack img:last-child{filter:invert(1)}
+
+/* drag and drop */
+.card[draggable=true]{cursor:grab}.card.dragging,.wpill.dragging{opacity:.45}
+.dz{display:inline-flex}
+.dz-over{outline:2px dashed var(--brand-sprout);outline-offset:3px;border-radius:var(--radius-md)}
+.d-left.dz-over{outline-offset:8px;border-radius:var(--radius-xl)}
+.dz.dz-over{border-radius:var(--radius-full)}

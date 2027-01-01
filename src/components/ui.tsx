@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { dragProps } from '../lib/dnd'
 import type { CSSProperties, ReactNode } from 'react'
 import { phoneScale } from '../lib/scale'
 import { Group, TaskView, addDays, dayLabel, effortLabel, todayIso, weekday } from '../state/store'
@@ -14,7 +15,7 @@ export function DateTag({ label }: { label: string }) {
   return <span className="chip"><IconCalendar size={14} /><span className="label-mono">{label}</span></span>
 }
 export function DeadlineTag({ label }: { label: string }) {
-  return <span className="chip chip-deadline"><IconFlag size={14} color="#fff" /><span className="label-mono">{label}</span></span>
+  return <span className="chip chip-deadline"><IconFlag size={14} color="var(--text-on-accent)" /><span className="label-mono">{label}</span></span>
 }
 export function ProfileButton({ onClick }: { onClick?: () => void }) {
   return <button className="avatar" onClick={onClick} aria-label="Profile and settings">M</button>
@@ -82,7 +83,7 @@ export function Toggle({ on, onChange, label }: { on: boolean; onChange: (v: boo
 }
 export function SettingsRow({ label, helper, value, toggle, onClick }: { label: string; helper?: string; value?: string; toggle?: { on: boolean; onChange: (v: boolean) => void }; onClick?: () => void }) {
   const text = <span className="srow-text"><span className="callout">{label}</span>{helper && <span className="footnote" style={{ color: 'var(--text-secondary)' }}>{helper}</span>}</span>
-  if (toggle) return <div className="srow">{text}<Toggle on={toggle.on} onChange={toggle.onChange} label={label} /></div>
+  if (toggle) return <button className="srow" role="switch" aria-checked={toggle.on} aria-label={label} onClick={() => toggle.onChange(!toggle.on)}>{text}<span className="label-mono" style={{ color: toggle.on ? 'var(--text-primary)' : 'var(--text-secondary)', whiteSpace: 'nowrap' }}>{toggle.on ? 'ON' : 'OFF'}</span><IconChevronRight size={20} /></button>
   return <button className="srow" onClick={onClick}>{text}{value && <><span className="label-mono" style={{ color: 'var(--text-secondary)', whiteSpace: 'nowrap' }}>{value}</span><IconChevronRight size={20} /></>}</button>
 }
 export function TopBar({ label, onBack }: { label: string; onBack: () => void }) {
@@ -128,13 +129,13 @@ export function TaskCard({ task, onToggle, onOpen, meta, label }: CardProps) {
   useEffect(() => { wasDone.current = done }, [done])
   const style: CSSProperties = done || plain ? {} : focus ? { background: g.strong } : decision ? {} : { background: g.bg }
   return (
-    <div data-task-id={task.id} className={`card ${done ? 'card-done' : ''} ${decision ? 'card-decision' : ''} ${focus ? 'card-focus' : ''} ${plain ? 'card-plain' : ''}`} style={style} onClick={onOpen} role={onOpen ? 'button' : undefined}>
+    <div data-task-id={task.id} className={`card ${done ? 'card-done' : ''} ${decision ? 'card-decision' : ''} ${focus ? 'card-focus' : ''} ${plain ? 'card-plain' : ''}`} style={style} onClick={onOpen} role={onOpen ? 'button' : undefined} {...dragProps(task.id, !done && !focus)}>
       <button className={`card-icon ${done ? 'is-done' : ''} ${justDone ? 'just-done' : ''}`} style={decision || plain ? { background: 'var(--task-past-icon-bg)' } : undefined}
         onClick={(e) => { e.stopPropagation(); onToggle?.() }} aria-label={done ? 'Mark as not done' : 'Mark as done'} aria-pressed={done}>
-        {done ? <IconCheck size={20} color="#fff" /> : <Icon size={20} />}
+        {done ? <IconCheck size={20} color="var(--text-on-accent)" /> : <Icon size={20} />}
       </button>
       <div className="card-body">
-        {label && <span className="label-mono" style={{ color: 'var(--accent-text,#1b1a19)' }}>{label}</span>}
+        {label && <span className="label-mono" style={{ color: 'var(--text-primary)' }}>{label}</span>}
         <p className={`card-title ${done ? 'struck' : ''}`}>{task.title}</p>
         <div className="meta">{meta ?? <TaskMeta task={task} />}</div>
       </div>

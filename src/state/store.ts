@@ -91,7 +91,7 @@ type State = {
   startScenario: (m: 'new' | 'demo') => void; leaveScenario: () => void
   seededOn: string | null   // the day the sample week was last planned around
   rollDay: () => void       // call when the date may have changed: re-anchors the sample week to the real today
-  finishOnboarding: () => void; reset: () => void
+  finishOnboarding: (start?: 'sample' | 'own') => void; reset: () => void
 }
 /** Flip to true to bring back the first screen that asks to try Tend as a new user or with a sample week. */
 export const WELCOME_ENABLED = false
@@ -118,7 +118,7 @@ export const useTend = create<State>((set, get) => {
   return {
     tasks: initialTasks, mode: initialMode, seededOn: initialMode === 'demo' ? todayIso() : null, view: saved.view ?? 'focus', day: todayIso(),
     capacityMin: saved.capacityMin ?? 210, capacityByDay: saved.capacityByDay ?? {},
-    settings: { ...defaultSettings, ...saved.settings }, onboarded: fresh ? !WELCOME_ENABLED : !!saved.onboarded,
+    settings: { ...defaultSettings, ...saved.settings }, onboarded: fresh ? false : !!saved.onboarded,
     focusId: fresh ? (WELCOME_ENABLED ? null : 't1') : replanned ? 't1' : saved.focusId ?? null, focusOpen: false, running: true, sessionMin: saved.sessionMin ?? 45,
     remaining: (fresh && !WELCOME_ENABLED) || replanned ? SEED_REMAINING : (saved.sessionMin ?? 45) * 60,
     addTask: (t) => { const task: Task = { group: 'none', effort: 30, done: false, ...t, id: 'u' + Date.now() }; save((s) => ({ tasks: [...s.tasks, task] })); return task },
@@ -152,7 +152,9 @@ export const useTend = create<State>((set, get) => {
     setCapacityFor: (day, m) => save((s) => { const next = { ...s.capacityByDay }; if (m === null) delete next[day]; else next[day] = m; return { capacityByDay: next } }),
     setSessionMin: (sessionMin) => save(() => ({ sessionMin })),
     setSetting: (k, v) => save((s) => ({ settings: { ...s.settings, [k]: v } })),
-    finishOnboarding: () => save(() => ({ onboarded: true })),
+    finishOnboarding: (start) => save(() => start === 'own'
+      ? { onboarded: true, mode: 'new' as const, tasks: [], seededOn: null, focusId: null, focusOpen: false, remaining: 45 * 60 }
+      : { onboarded: true }),
     startScenario: (mode) => save(() => ({
       mode, day: todayIso(), view: 'focus' as const, capacityMin: 210, capacityByDay: {}, sessionMin: 45, settings: { ...defaultSettings },
       tasks: mode === 'demo' ? makeSeed() : [], onboarded: mode === 'demo', seededOn: mode === 'demo' ? todayIso() : null,

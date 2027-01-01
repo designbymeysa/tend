@@ -4,12 +4,13 @@ import { IconChevronLeft, IconChevronRight, IconPlus } from '../components/Icons
 import { CapacitySheet, TaskSheet } from '../components/Overlays'
 import { Timeline } from '../screens/Today'
 import FocusPane from './FocusPane'
+import { dropTask } from '../lib/dnd'
 import { TaskView, addDays, capacityFor, dayName, fmtDur, parseIso, todayIso, usedOn, useTasks, useTend, weekday } from '../state/store'
 
 const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten']
 
 export default function TodayDesk({ onProfile, onAdd, onStop, onStart }: { onProfile: () => void; onAdd: (day: string) => void; onStop: () => void; onStart: (id: string) => void }) {
-  const { view, setView, toggleDone, day, setDay, remaining } = useTend()
+  const { view, setView, toggleDone, day, setDay, remaining, updateTask } = useTend()
   const tasks = useTasks()
   const [sheet, setSheet] = useState<string | null>(null)
   const [capOpen, setCapOpen] = useState(false)
@@ -40,7 +41,7 @@ export default function TodayDesk({ onProfile, onAdd, onStop, onStart }: { onPro
           {!isToday && <button className="pill-btn label-mono" onClick={() => setDay(today)}>← Back to today</button>}
           <div className="d-strip">
             <button className="week-step" aria-label="Previous week" onClick={() => setDay(addDays(day, -7))}><IconChevronLeft size={18} /></button>
-            {week.map((d) => <DayPill key={d} day={weekday(d)} date={parseIso(d).getDate()} planned={tasks.some((t) => t.date === d && !t.done)} selected={d === day} today={d === today} onClick={() => setDay(d)} />)}
+            {week.map((d) => <span key={d} className="dz" {...dropTask((id) => { updateTask(id, { date: d }); setDay(d) })}><DayPill day={weekday(d)} date={parseIso(d).getDate()} planned={tasks.some((t) => t.date === d && !t.done)} selected={d === day} today={d === today} onClick={() => setDay(d)} /></span>)}
             <button className="week-step" aria-label="Next week" onClick={() => setDay(addDays(day, 7))}><IconChevronRight size={18} /></button>
           </div>
           <ProfileButton onClick={onProfile} />
@@ -48,7 +49,7 @@ export default function TodayDesk({ onProfile, onAdd, onStop, onStart }: { onPro
       </header>
 
       <div className="d-panes">
-        <div className="d-left">
+        <div className="d-left" {...dropTask((id) => updateTask(id, { date: day }))}>
           <ViewSwitch value={view} onChange={setView} />
           {!past && <CapacityBar title={isToday ? "Today's capacity" : `Capacity for ${name}`} used={used} total={total} fmt={fmtDur} onEdit={() => setCapOpen(true)} />}
           {view === 'focus' ? (<>

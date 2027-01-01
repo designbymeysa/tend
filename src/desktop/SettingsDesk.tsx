@@ -36,9 +36,7 @@ export default function SettingsDesk() {
         </div>
         <div className="col">
           <section className="group">{label('APPEARANCE')}
-            <div className="seg" role="radiogroup" aria-label="Appearance" style={{ marginBottom: 4 }}>
-              {themes.map(([id, name]) => <button key={id} role="radio" aria-checked={settings.theme === id} className={settings.theme === id ? 'on' : ''} onClick={() => setSetting('theme', id)}>{name}</button>)}
-            </div>
+            <div className="scard"><SettingsRow label="Appearance" value={(themes.find(([id]) => id === settings.theme) ?? themes[0])[1].toUpperCase()} onClick={() => setSetting('theme', themes[(themes.findIndex(([id]) => id === settings.theme) + 1) % themes.length][0])} /></div>
             <div className="scard">
               <SettingsRow label="Reduce motion" toggle={tog('reduceMotion')} />
               {canDesktop && <SettingsRow label="Layout" value={layout === 'desktop' ? 'DESKTOP' : 'MOBILE'} onClick={() => setLayout(layout === 'desktop' ? 'mobile' : 'desktop')} />}
