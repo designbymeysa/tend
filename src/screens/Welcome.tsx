@@ -22,7 +22,6 @@ export default function Welcome() {
           <span className="footnote">Skip setup and land on a day already underway.</span>
         </button>
       </div>
-      <p className="footnote muted" style={{ textAlign: 'center' }}>Everything stays in this browser. You can switch any time in Settings.</p>
     </div>
   )
 }

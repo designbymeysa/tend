@@ -3,22 +3,22 @@ import './desktop.css'
 import TodayDesk from './TodayDesk'
 import WeekDesk from './WeekDesk'
 import MonthDesk from './MonthDesk'
-import Plan from '../screens/Plan'
-import Reflect from '../screens/Reflect'
+import PlanDesk from './PlanDesk'
+import ReflectDesk from './ReflectDesk'
+import SettingsDesk from './SettingsDesk'
 import Welcome from '../screens/Welcome'
-import { Onboarding, Profile, Settings } from '../screens/Profile'
+import { Onboarding } from '../screens/Profile'
 import { CaptureSheet, TransitionSheet } from '../components/Overlays'
 import { IconList, IconMonth, IconPlus, IconReflect, IconSettings, IconSun, IconWeek } from '../components/Icons'
 import { Group, Task, dayName, todayIso, useTend } from '../state/store'
 
-type View = 'today' | 'week' | 'month' | 'reflect' | 'plan' | 'profile' | 'settings'
+type View = 'today' | 'week' | 'month' | 'reflect' | 'plan' | 'settings'
 const base = import.meta.env.BASE_URL
 const isMac = /Mac|iPhone|iPad/.test(navigator.platform)
 
 /** The desktop layout: a glass sidebar and a wide main area, following the Tend laptop designs in Figma. */
 export default function DesktopApp() {
   const [view, setView] = useState<View>('today')
-  const [back, setBack] = useState<View>('today')
   const [capture, setCapture] = useState<null | { day?: string }>(null)
   const [transition, setTransition] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
@@ -34,7 +34,7 @@ export default function DesktopApp() {
     window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k)
   }, [view, day])
 
-  const go = (v: View) => { if (v === 'profile' || v === 'settings') setBack(view === 'profile' || view === 'settings' ? back : view); setView(v) }
+  const go = (v: View) => setView(v)
   const openDay = (d: string, v: View = 'today') => { setDay(d); setView(v) }
   const added = (t: Task) => {
     if (t.date) { if (view === 'today') setDay(t.date); setToast(`Added to ${dayName(t.date).toLowerCase()}`) }
@@ -48,7 +48,7 @@ export default function DesktopApp() {
   const item = (id: View, label: string, Icon: typeof IconSun, on: boolean, click: () => void) => (
     <button key={id} className={`d-item ${on ? 'on' : ''}`} aria-current={on ? 'page' : undefined} onClick={click}><Icon size={20} />{label}</button>
   )
-  const profile = () => go('profile')
+  const profile = () => go('settings')
 
   return (
     <div className={`desk ${settings.reduceMotion ? 'reduce-motion' : ''}`}>
@@ -64,17 +64,16 @@ export default function DesktopApp() {
           <span className="fab"><IconPlus size={24} color="#fff" /></span>
           <span className="lbl"><span className="callout">Capture a task</span><span className="footnote muted">or press {isMac ? '⌘K' : 'Ctrl K'} anywhere</span></span>
         </button>
-        {item('settings', 'Settings', IconSettings, view === 'settings' || view === 'profile', () => go('settings'))}
+        {item('settings', 'Settings', IconSettings, view === 'settings', () => go('settings'))}
       </aside>
 
       <main className="d-main" ref={main}>
         {view === 'today' && <TodayDesk onProfile={profile} onAdd={(d) => setCapture({ day: d })} onStop={() => setTransition(true)} onStart={(id) => openFocus(id)} />}
         {view === 'week' && <WeekDesk onProfile={profile} onOpenDay={(d) => openDay(d, 'today')} />}
         {view === 'month' && <MonthDesk onProfile={profile} onOpenDay={(d) => openDay(d, 'week')} />}
-        {view === 'plan' && <div className="d-page narrow"><Plan onProfile={profile} reveal={reveal} /></div>}
-        {view === 'reflect' && <div className="d-page narrow"><Reflect onProfile={profile} /></div>}
-        {view === 'profile' && <div className="d-page narrow"><Profile onBack={() => setView(back)} onSettings={() => setView('settings')} /></div>}
-        {view === 'settings' && <div className="d-page narrow"><Settings onBack={() => setView(back)} backLabel={back === 'today' ? 'Today' : back[0].toUpperCase() + back.slice(1)} /></div>}
+        {view === 'plan' && <PlanDesk onProfile={profile} reveal={reveal} />}
+        {view === 'reflect' && <ReflectDesk onProfile={profile} />}
+        {view === 'settings' && <SettingsDesk />}
       </main>
 
       {capture && <CaptureSheet day={capture.day} onAdded={added} onClose={() => setCapture(null)} />}

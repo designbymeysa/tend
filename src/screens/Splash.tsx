@@ -41,7 +41,6 @@ export default function Splash() {
         <div className="splash-choice" role="group" aria-label="Choose a layout">
           <button className={`btn ${last !== 'mobile' ? 'primary' : ''}`} autoFocus={last !== 'mobile'} onClick={() => go('desktop')}><IconLaptop size={20} color={last !== 'mobile' ? '#fff' : undefined} /> Continue in desktop mode</button>
           <button className={`btn ${last === 'mobile' ? 'primary' : ''}`} autoFocus={last === 'mobile'} onClick={() => go('mobile')}><IconPhone size={20} color={last === 'mobile' ? '#fff' : undefined} /> Continue in mobile mode</button>
-          <p className="footnote muted">Mobile mode shows the phone-sized app in a frame. You can switch any time in Settings.</p>
         </div>
       )}
     </div>

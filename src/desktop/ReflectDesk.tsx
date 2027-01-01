@@ -1,0 +1,75 @@
+import { useState } from 'react'
+import { GROUP_LABEL, ProfileButton, SectionHeader, Sticky, TaskCard, groupVar } from '../components/ui'
+import { TaskSheet } from '../components/Overlays'
+import { useReflectData } from '../screens/Reflect'
+import { fmtDur, parseIso, weekday } from '../state/store'
+
+/** Reflect on desktop: the week and its rhythm on the left, what was noticed and what needs a decision on the right. */
+export default function ReflectDesk({ onProfile }: { onProfile: () => void }) {
+  const { days, done, total, perDay, peak, byGroup, decisions, ahead, saved, n, a, b, restNote, themes } = useReflectData()
+  const [sheet, setSheet] = useState<string | null>(null)
+  const [showDone, setShowDone] = useState(false)
+  return (
+    <div className="d-page">
+      <header className="d-head"><div className="d-title"><h1>Reflect</h1></div><div className="d-head-right"><ProfileButton onClick={onProfile} /></div></header>
+      <div className="d-reflect">
+        <div className="col">
+          <section className="d-sec">
+            <SectionHeader title="Your week" />
+            <div className="note" style={{ padding: 20, gap: 16 }}>
+              <div><span className="label-mono-sm muted">{b.toLocaleString('en', { month: 'short' }).toUpperCase()} · LAST 7 DAYS</span><p className="title1">{a.getDate()}–{b.getDate()}</p></div>
+              <div className="tiles">
+                <div className="tile" style={{ background: 'var(--accent-subtle)' }}><b>{fmtDur(total)}</b><span className="label-mono-sm">FOCUSED WORK</span></div>
+                <div className="tile" style={{ background: 'var(--group-lifestyle-bg)' }}><b>{n(decisions.length)}</b><span className="label-mono-sm">CARRIED OVER</span></div>
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}><span className="label-mono-sm muted">MAIN THEMES</span><span className="callout">{themes || 'Nothing finished yet'}</span></div>
+            </div>
+          </section>
+          <section className="d-sec">
+            <SectionHeader title="Your rhythm" aside="focus per day" />
+            <div className="wcard">
+              <div className="days" role="img" aria-label={`Focus per day: ${days.map((d, i) => `${weekday(d)} ${fmtDur(perDay[i])}`).join(', ')}`}>
+                {days.map((d, i) => <div key={d} className="day"><div className="bar">{perDay[i] > 0 && <i style={{ height: Math.max(30, (perDay[i] / peak) * 76) }} />}</div><span className="label-mono-sm muted">{weekday(d)} {parseIso(d).getDate()}</span></div>)}
+              </div>
+            </div>
+          </section>
+          <section className="d-sec">
+            <SectionHeader title="Where your time went" aside={fmtDur(total)} />
+            <div className="wcard">
+              {byGroup.length ? (<>
+                <div className="gbar" aria-hidden>{byGroup.map(([g, m]) => <i key={g} style={{ flexGrow: m, background: groupVar(g).strong }} />)}</div>
+                <div className="legend">{byGroup.map(([g, m]) => <div key={g}><i className="gdot" style={{ width: 10, height: 10, background: groupVar(g).strong }} /><span className="callout">{GROUP_LABEL[g]}</span><span className="footnote" style={{ color: 'var(--text-secondary)' }}>{fmtDur(m)}</span></div>)}</div>
+              </>) : <p className="footnote muted">Finished tasks will show up here by group.</p>}
+            </div>
+          </section>
+        </div>
+        <div className="col">
+          <section className="d-sec">
+            <SectionHeader title="Noticed this week" />
+            <div className="stage-notes" style={{ height: 255 }}>
+              <Sticky id="reflect-pause" group="personal" tag="DONE" text={done.length ? `You finished ${n(done.length)}. Each one counts.` : 'A quiet week so far. That is allowed.'} style={{ left: 2, top: 27, width: 158 }} rot={4} />
+              <Sticky id="reflect-rest" group="study" tag="REST" text={restNote} style={{ left: 181, top: 4, width: 156 }} rot={-4} />
+              <Sticky id="reflect-calm" group="work" tag="CALM" text={`${fmtDur(total)} of focus. No scores, no streaks.`} style={{ left: 76, top: 155, width: 196 }} rot={2} />
+            </div>
+          </section>
+          <section className="d-sec">
+            <SectionHeader title="This week" />
+            <div className="d-notes">
+              <button className="note sm" onClick={() => setShowDone(!showDone)} aria-expanded={showDone}><span className="label-mono-sm muted">DONE</span><span className="title1">{n(done.length)}</span></button>
+              <div className="note sm"><span className="label-mono-sm muted">PLANNED AHEAD</span><span className="title1">{n(ahead)}</span></div>
+              <div className="note sm"><span className="label-mono-sm muted">SAVED</span><span className="title1">{n(saved)}</span></div>
+            </div>
+            {showDone && (done.length ? <div className="d-stack">{done.map((t) => <TaskCard key={t.id} task={t} onOpen={() => setSheet(t.id)} />)}</div> : <p className="footnote muted">Nothing finished in the last 7 days.</p>)}
+          </section>
+          {decisions.length > 0 && (
+            <section className="d-sec">
+              <SectionHeader title="Needs a decision" aside={n(decisions.length)} />
+              <div className="d-stack">{decisions.map((t) => <TaskCard key={t.id} task={t} onOpen={() => setSheet(t.id)} onToggle={() => setSheet(t.id)} />)}</div>
+            </section>
+          )}
+        </div>
+      </div>
+      {sheet && <TaskSheet id={sheet} onClose={() => setSheet(null)} />}
+    </div>
+  )
+}

@@ -40,7 +40,7 @@ export default function WeekDesk({ onProfile, onOpenDay }: { onProfile: () => vo
         <div className="d-title">
           <span className="label-mono" style={{ color: 'var(--text-secondary)' }}>WEEK · {range}</span>
           <h1>{thisWeek ? 'This week' : `Week of ${a.getDate()} ${MON[a.getMonth()].slice(0, 3).toLowerCase().replace(/^./, (c) => c.toUpperCase())}`}</h1>
-          <p className="sub">{fmtDur(planned)} of focus planned across {fmtDur(available)} available. Fixed commitments sit above flexible tasks.</p>
+          <p className="sub">{fmtDur(planned)} planned of {fmtDur(available)}.</p>
         </div>
         <div className="d-head-right">
           <div className="d-strip">
@@ -73,7 +73,7 @@ export default function WeekDesk({ onProfile, onOpenDay }: { onProfile: () => vo
                 <div key={c.id} className="wfixed"><IconCalendar size={16} /><span><span className="label-mono-sm">{c.start}–{c.end}</span><span className="footnote">{c.title}</span></span></div>
               ))}
               {mine.map(pill)}
-              {free && (<><img className="plant" src={`${base}desktop/doodle-plant.svg`} width={40} height={40} alt="" /><p className="footnote muted">Nothing planned. Rest is part of the plan.</p></>)}
+              {free && (<><img className="plant" src={`${base}desktop/doodle-plant.svg`} width={40} height={40} alt="" /><p className="footnote muted">Nothing planned.</p></>)}
             </section>
           )
         })}
@@ -81,9 +81,8 @@ export default function WeekDesk({ onProfile, onOpenDay }: { onProfile: () => vo
 
       <footer className="d-weekfoot">
         <button className="footnote muted" onClick={() => setTray(!tray)} aria-expanded={tray}>
-          {saved.length === 0 ? 'Nothing is saved for later. Anything you add without a day will wait here.' : <>{saved.length} more {saved.length === 1 ? 'task is' : 'tasks are'} saved for later, unplanned and out of sight. Drag one onto a day when it fits. <u>{tray ? 'Hide them' : 'Show them'}</u></>}
+          {saved.length === 0 ? 'Nothing saved for later.' : <>{saved.length} saved for later. <u>{tray ? 'Hide' : 'Show'}</u></>}
         </button>
-        <span className="label-mono">NO AUTOMATIC ROLLOVER · YOU CHOOSE WHAT CARRIES OVER</span>
       </footer>
       {tray && saved.length > 0 && <div className="d-tray" aria-label="Saved for later">{saved.map(pill)}</div>}
       {sheet && <TaskSheet id={sheet} onClose={() => setSheet(null)} />}

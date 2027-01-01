@@ -18,7 +18,7 @@ function CapacityCard({ title, used, total, onEdit }: { title: string; used: num
         <span className="col right"><b className="t2">of {fmtDur(total)} <IconPencil size={16} /></b><span className="label-mono-sm muted">{over ? `${fmtDur(used - total)} OVER` : `${fmtDur(free)} FREE`.toUpperCase()}</span></span>
       </button>
       <div className="d-track" aria-hidden><i style={{ width: `${Math.min(100, (used / Math.max(total, 1)) * 100)}%` }} /></div>
-      <p className="footnote muted">{over ? 'That is more than fits. Want to move one for later?' : `${fmtDur(free)} free for whatever comes up`}</p>
+      {over && <p className="footnote muted">That is more than fits. Want to move one for later?</p>}
     </section>
   )
 }
@@ -37,8 +37,8 @@ export default function TodayDesk({ onProfile, onAdd, onStop, onStart }: { onPro
   const waiting = tasks.filter((t) => t.status === 'decision')
   const later = tasks.filter((t) => t.status === 'saved').length
   const open = mine.filter((t) => !t.done).length, name = dayName(day)
-  const sub = isToday ? (open ? `${WORDS[Math.min(open, 10)]} ${open === 1 ? 'thing fits' : 'things fit'} today. The rest can wait.` : 'Nothing picked yet. Start small, or let the day be.')
-    : past ? 'A quiet look at how that day went.' : 'Plan what fits. The rest can wait.'
+  const sub = isToday ? (open ? `${WORDS[Math.min(open, 10)]} ${open === 1 ? 'thing fits' : 'things fit'} today.` : 'Nothing picked yet.')
+    : past ? 'How that day went.' : 'Plan what fits.'
   const card = (t: TaskView) => <TaskCard key={t.id} task={t} onToggle={() => toggleDone(t.id)} onOpen={() => setSheet(t.id)} label={t.status === 'in-focus' ? `● In focus · ${Math.ceil(remaining / 60)} min left` : undefined} />
   const waitingSection = waiting.length > 0 && isToday && (
     <section className="d-sec">
@@ -69,7 +69,7 @@ export default function TodayDesk({ onProfile, onAdd, onStop, onStart }: { onPro
           {view === 'focus' ? (<>
             <section className="d-sec">
               <div className="sec-head"><span className="headline">{isToday ? 'Focus for today' : past ? `From ${name}` : `Planned for ${name}`}</span>{mine.length > 0 && <span className="d-pill label-mono">{mine.length} {past ? (mine.length === 1 ? 'TASK' : 'TASKS') : 'PICKED'}</span>}</div>
-              {list.length ? <div className="d-cards">{list.map(card)}</div> : <p className="footnote muted">{past ? 'Nothing was planned that day.' : isToday ? 'Nothing picked yet. Add something small, or bring one over from Plan.' : 'Nothing planned yet. This day is wide open.'}</p>}
+              {list.length ? <div className="d-cards">{list.map(card)}</div> : <p className="footnote muted">{past ? 'Nothing was planned that day.' : isToday ? 'Nothing picked yet.' : 'Nothing planned yet.'}</p>}
               {!past && <button className="add-row callout" onClick={() => onAdd(day)}><IconPlus size={18} /> Add a task for {isToday ? 'today' : name}</button>}
             </section>
             {waitingSection}
@@ -80,7 +80,7 @@ export default function TodayDesk({ onProfile, onAdd, onStop, onStart }: { onPro
           {view === 'timeline' && waitingSection}
           {isToday && later > 0 && (
             <div className="stage-notes" style={{ height: 120 }}>
-              <Sticky id="desk-later" group="personal" tag="LATER" text={`${later} more ${later === 1 ? 'task is' : 'tasks are'} saved for later, out of sight.`} rot={2} style={{ left: 7, top: 16, width: 300 }} />
+              <Sticky id="desk-later" group="personal" tag="LATER" text={`${later} saved for later.`} rot={2} style={{ left: 7, top: 16, width: 300 }} />
             </div>
           )}
         </aside>

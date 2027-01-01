@@ -169,9 +169,7 @@ export function CapacityBar({ used, total, fmt, onEdit, title = "Today's capacit
       <div className="cap-head"><span className="headline">{title}</span>
         {onEdit ? <button className="cap-edit callout" onClick={onEdit} aria-label={`Change capacity, now ${fmt(used)} of ${fmt(total)}`}>{fmt(used)} of {fmt(total)}<IconPencil size={16} /></button> : <span className="callout">{fmt(used)} of {fmt(total)}</span>}</div>
       <div className="track"><div className="fill" style={{ width: `${Math.min(100, (used / total) * 100)}%` }} /></div>
-      <p className="footnote" style={{ color: 'var(--text-secondary)' }}>
-        {over ? 'That is more than fits. Want to move one for later?' : `${fmt(total - used)} free for whatever comes up`}
-      </p>
+      {over && <p className="footnote" style={{ color: 'var(--text-secondary)' }}>That is more than fits. Want to move one for later?</p>}
     </div>
   )
 }

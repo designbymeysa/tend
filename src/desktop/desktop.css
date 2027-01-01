@@ -126,3 +126,24 @@
 /* narrow desktop windows */
 .d-ghost{white-space:nowrap}
 @media (max-width:1240px){.d-controls{gap:14px}.d-focus{padding:24px 20px}}
+
+/* plan, reflect, settings: wide layouts */
+.d-search{width:320px}
+.d-planbar{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;margin-bottom:28px}
+.d-planbar .viewswitch{width:280px}
+.d-planbar .fchips{overflow:visible;flex-wrap:wrap;padding:0}
+.d-plan{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
+.d-plan-main{display:flex;flex-direction:column;gap:32px;min-width:0}
+.d-plan-side{display:flex;flex-direction:column;gap:28px}
+.d-cards.d-cards-wide{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.d-stack{display:flex;flex-direction:column;gap:12px}
+.d-stack>.card{animation:rise .42s var(--ease-out) backwards}
+.d-reflect{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px 40px;align-items:start}
+.d-reflect>.col,.d-set>.col{display:flex;flex-direction:column;gap:28px;min-width:0}
+.d-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.d-notes .note.sm{width:auto;height:auto;min-height:116px}
+.d-reflect .wcard .days{gap:8px}.d-reflect .wcard .bar{width:38px}
+.d-who{display:flex;align-items:center;gap:20px}
+.d-set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px;align-items:start}
+.d-set .group{display:flex;flex-direction:column;gap:8px}
+@media (max-width:1300px){.d-plan{grid-template-columns:minmax(0,1fr)}.d-reflect{grid-template-columns:minmax(0,1fr)}}

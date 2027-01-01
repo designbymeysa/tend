@@ -4,11 +4,12 @@ import { IconSearch } from '../components/Icons'
 import { TaskSheet } from '../components/Overlays'
 import { Group, TaskView, dayName, todayIso, useTasks } from '../state/store'
 
-const GROUPS: Exclude<Group, 'none'>[] = ['work', 'study', 'personal', 'lifestyle']
-type When = 'all' | 'timed' | 'planned' | 'whenever' | 'done'
-const WHEN: [When, string][] = [['all', 'All'], ['timed', 'Timed'], ['planned', 'Planned'], ['whenever', 'Whenever'], ['done', 'Done']]
-const GROUP_FILTERS: [Group | 'any', string][] = [['any', 'Any group'], ['work', 'Work'], ['study', 'Study'], ['personal', 'Personal'], ['lifestyle', 'Lifestyle'], ['none', 'No group']]
-const byDay = (a: TaskView, b: TaskView) => (a.date ?? '9999').localeCompare(b.date ?? '9999') || (a.start ?? '99').localeCompare(b.start ?? '99') || a.title.localeCompare(b.title)
+export const GROUPS: Exclude<Group, 'none'>[] = ['work', 'study', 'personal', 'lifestyle']
+export type When = 'all' | 'timed' | 'planned' | 'whenever' | 'done'
+export const WHEN: [When, string][] = [['all', 'All'], ['timed', 'Timed'], ['planned', 'Planned'], ['whenever', 'Whenever'], ['done', 'Done']]
+export const GROUP_FILTERS: [Group | 'any', string][] = [['any', 'Any group'], ['work', 'Work'], ['study', 'Study'], ['personal', 'Personal'], ['lifestyle', 'Lifestyle'], ['none', 'No group']]
+export const byDay = (a: TaskView, b: TaskView) => (a.date ?? '9999').localeCompare(b.date ?? '9999') || (a.start ?? '99').localeCompare(b.start ?? '99') || a.title.localeCompare(b.title)
+export const inWhen = (t: TaskView, w: When) => w === 'done' ? t.done : !t.done && (w === 'all' || (w === 'timed' ? !!t.start : w === 'planned' ? !!t.date : !t.date))
 
 export default function Plan({ onProfile, reveal }: { onProfile: () => void; reveal?: { group: Group; id: string; n: number } }) {
   const tasks = useTasks()
@@ -35,7 +36,6 @@ export default function Plan({ onProfile, reveal }: { onProfile: () => void; rev
   const past = live.filter((t) => t.status === 'decision')
   const card = (t: TaskView) => <TaskCard key={t.id} task={t} onOpen={() => setSheet(t.id)} onToggle={() => setSheet(t.id)} />
   const query = q.trim().toLowerCase()
-  const inWhen = (t: TaskView, w: When) => w === 'done' ? t.done : !t.done && (w === 'all' || (w === 'timed' ? !!t.start : w === 'planned' ? !!t.date : !t.date))
   const matches = (t: TaskView) => (!query || t.title.toLowerCase().includes(query) || GROUP_LABEL[t.group].toLowerCase().includes(query) || (!!t.date && dayName(t.date).toLowerCase().includes(query)))
     && (grp === 'any' || t.group === grp) && (view === 'all' ? inWhen(t, when) : !t.done)
   const filtering = view === 'all' || !!query
@@ -46,7 +46,7 @@ export default function Plan({ onProfile, reveal }: { onProfile: () => void; rev
 
   return (
     <div className="screen roomy">
-      <PageHeader title="Plan" sub="Everything you're holding. Pick what fits." onProfile={onProfile} />
+      <PageHeader title="Plan"  onProfile={onProfile} />
       <section className="sec" style={{ gap: 14 }}>
         <SectionHeader title="Remember that" />
         <div className="stage-notes" style={{ height: 150 }}>
@@ -73,7 +73,7 @@ export default function Plan({ onProfile, reveal }: { onProfile: () => void; rev
         <section className="sec">
           <SectionHeader title={view === 'all' ? (when === 'done' ? 'Done' : 'All tasks') : 'Results'} aside={`${results.length} ${results.length === 1 ? 'task' : 'tasks'}`} />
           {results.length ? results.map(card) : (
-            <div className="sec"><p className="footnote muted">{anyFilter ? 'Nothing matches that yet.' : 'No tasks yet. Tap + to add one.'}</p>
+            <div className="sec"><p className="footnote muted">{anyFilter ? 'Nothing matches that yet.' : 'No tasks yet.'}</p>
               {anyFilter && <button className="link" onClick={clear}>Clear search and filters</button>}</div>
           )}
         </section>
@@ -97,11 +97,10 @@ export default function Plan({ onProfile, reveal }: { onProfile: () => void; rev
         {past.length > 0 && (
           <section className="sec">
             <div className="sec-head"><span className="headline">From past days</span>{past.length > 1 && <button className="pill-btn label-mono" onClick={() => setAllPast(!allPast)}>{allPast ? 'Show less' : 'View all'}</button>}</div>
-            <p className="footnote muted">Not late, just waiting. Bring one along or let it go.</p>
             {(allPast ? past : past.slice(0, 1)).map(card)}
           </section>
         )}
-        {live.length === 0 && <p className="callout muted">Nothing here yet. Tap + to add your first task.</p>}
+        {live.length === 0 && <p className="callout muted">Nothing here yet.</p>}
       </>)}
       {sheet && <TaskSheet id={sheet} onClose={() => setSheet(null)} />}
     </div>
