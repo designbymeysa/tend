@@ -1,27 +1,12 @@
 import { useState } from 'react'
-import { DayPill, ProfileButton, SectionHeader, Sticky, TaskCard, ViewSwitch } from '../components/ui'
-import { IconChevronLeft, IconChevronRight, IconPencil, IconPlus } from '../components/Icons'
+import { CapacityBar, DayPill, ProfileButton, SectionHeader, Sticky, TaskCard, ViewSwitch } from '../components/ui'
+import { IconChevronLeft, IconChevronRight, IconPlus } from '../components/Icons'
 import { CapacitySheet, TaskSheet } from '../components/Overlays'
 import { Timeline } from '../screens/Today'
 import FocusPane from './FocusPane'
 import { TaskView, addDays, capacityFor, dayName, fmtDur, parseIso, todayIso, usedOn, useTasks, useTend, weekday } from '../state/store'
 
 const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten']
-
-function CapacityCard({ title, used, total, onEdit }: { title: string; used: number; total: number; onEdit: () => void }) {
-  const over = used > total, free = Math.max(0, total - used)
-  return (
-    <section className="d-cap" aria-label={title}>
-      <i className="ring" style={{ left: '18%' }} /><i className="ring" style={{ left: '66%' }} />
-      <button className="d-cap-band" onClick={onEdit} aria-label={`Change capacity, now ${fmtDur(used)} of ${fmtDur(total)}`}>
-        <span className="col"><span className="label-mono-sm muted">{title.toUpperCase()}</span><b className="t1">{fmtDur(used)}</b></span>
-        <span className="col right"><b className="t2">of {fmtDur(total)} <IconPencil size={16} /></b><span className="label-mono-sm muted">{over ? `${fmtDur(used - total)} OVER` : `${fmtDur(free)} FREE`.toUpperCase()}</span></span>
-      </button>
-      <div className="d-track" aria-hidden><i style={{ width: `${Math.min(100, (used / Math.max(total, 1)) * 100)}%` }} /></div>
-      {over && <p className="footnote muted">That is more than fits. Want to move one for later?</p>}
-    </section>
-  )
-}
 
 export default function TodayDesk({ onProfile, onAdd, onStop, onStart }: { onProfile: () => void; onAdd: (day: string) => void; onStop: () => void; onStart: (id: string) => void }) {
   const { view, setView, toggleDone, day, setDay, remaining } = useTend()
@@ -65,7 +50,7 @@ export default function TodayDesk({ onProfile, onAdd, onStop, onStart }: { onPro
       <div className="d-panes">
         <div className="d-left">
           <ViewSwitch value={view} onChange={setView} />
-          {!past && <CapacityCard title={isToday ? "Today's capacity" : `Capacity · ${name}`} used={used} total={total} onEdit={() => setCapOpen(true)} />}
+          {!past && <CapacityBar title={isToday ? "Today's capacity" : `Capacity for ${name}`} used={used} total={total} fmt={fmtDur} onEdit={() => setCapOpen(true)} />}
           {view === 'focus' ? (<>
             <section className="d-sec">
               <div className="sec-head"><span className="headline">{isToday ? 'Focus for today' : past ? `From ${name}` : `Planned for ${name}`}</span>{mine.length > 0 && <span className="d-pill label-mono">{mine.length} {past ? (mine.length === 1 ? 'TASK' : 'TASKS') : 'PICKED'}</span>}</div>

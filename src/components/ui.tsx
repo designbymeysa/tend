@@ -157,7 +157,7 @@ export function DayPill({ day, date, planned, selected, today, onClick }: { day:
   return (
     <button className={`daypill ${selected ? 'sel' : ''} ${today ? 'is-today' : ''}`} onClick={onClick} aria-pressed={selected} aria-label={`${day} ${date}${today ? ', today' : ''}${planned ? ', has tasks' : ''}`}>
       <span className="label-mono-sm">{day}</span><span className="callout">{date}</span>
-      {planned && <i className="dot" />}
+      <i className="dot" style={planned ? undefined : { visibility: 'hidden' }} aria-hidden />
     </button>
   )
 }
