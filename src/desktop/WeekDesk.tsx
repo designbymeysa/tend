@@ -1,3 +1,4 @@
+import { dragProps } from '../lib/dnd'
 import { useState } from 'react'
 import { ProfileButton, groupVar } from '../components/ui'
 import { IconCalendar, IconChevronLeft, IconChevronRight } from '../components/Icons'
@@ -26,11 +27,11 @@ export default function WeekDesk({ onProfile, onOpenDay }: { onProfile: () => vo
   const pill = (t: TaskView) => {
     const g = groupVar(t.group), done = t.done
     return (
-      <button key={t.id} className={`wpill ${done ? 'done' : ''}`} draggable={!done} onDragStart={(e) => { e.dataTransfer.setData('text/plain', t.id); e.dataTransfer.effectAllowed = 'move' }}
+      <div key={t.id} role="button" tabIndex={0} className={`wpill ${done ? 'done' : ''}`} {...dragProps(t.id, !done)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSheet(t.id) } }}
         style={{ background: done ? 'var(--task-past-bg)' : g.bg }} onClick={() => setSheet(t.id)} aria-label={`${t.title}, ${effortLabel(t.effort)}${t.start ? ', ' + t.start : ''}${done ? ', done' : ''}`}>
         <span className="row"><i style={{ background: done ? 'var(--task-past-icon-bg)' : g.strong }} /><span className="ttl">{t.title}</span></span>
         <span className="label-mono-sm meta">{t.start ? `${t.start} · ` : ''}{effortLabel(t.effort).replace(' MIN', ' MIN')}{t.due ? ` · DUE ${weekday(t.due)}` : ''}</span>
-      </button>
+      </div>
     )
   }
 
