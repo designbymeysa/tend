@@ -5,7 +5,7 @@ import { Group, TaskView, addDays, dayLabel, effortLabel, todayIso, weekday } fr
 import { Doodle, IconBook, IconBriefcase, IconCalendar, IconCheck, IconChevronLeft, IconChevronRight, IconClock, IconFlag, IconHeart, IconList, IconPencil, IconPlus, IconSparkle } from './Icons'
 
 export const groupVar = (g: Group) => g === 'none' ? { bg: 'var(--bg-surface-muted)', strong: 'var(--task-past-icon-bg)', text: 'var(--text-secondary)' } : ({ bg: `var(--group-${g}-bg)`, strong: `var(--group-${g}-strong)`, text: `var(--group-${g}-text)` })
-const groupIcon = { none: IconList, work: IconBriefcase, study: IconBook, personal: IconHeart, lifestyle: IconSparkle }
+export const groupIcon = { none: IconList, work: IconBriefcase, study: IconBook, personal: IconHeart, lifestyle: IconSparkle }
 
 export function EffortChip({ label }: { label: string }) {
   return <span className="chip"><IconClock size={14} /><span className="label-mono">{label}</span></span>

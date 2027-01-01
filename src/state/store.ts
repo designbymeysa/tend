@@ -76,6 +76,7 @@ type State = {
   capacityMin: number; capacityByDay: Record<string, number> // usual capacity + one-day overrides
   settings: Settings; onboarded: boolean
   focusId: string | null; focusOpen: boolean; remaining: number; sessionMin: number
+  running: boolean; setRunning: (r: boolean) => void   // desktop focus pane: the timer is counting
   addTask: (t: Pick<Task, 'title'> & Partial<Task>) => Task
   updateTask: (id: string, patch: Partial<Task>) => void
   deleteTask: (id: string) => void
@@ -118,7 +119,7 @@ export const useTend = create<State>((set, get) => {
     tasks: initialTasks, mode: initialMode, seededOn: initialMode === 'demo' ? todayIso() : null, view: saved.view ?? 'focus', day: todayIso(),
     capacityMin: saved.capacityMin ?? 210, capacityByDay: saved.capacityByDay ?? {},
     settings: { ...defaultSettings, ...saved.settings }, onboarded: fresh ? !WELCOME_ENABLED : !!saved.onboarded,
-    focusId: fresh ? (WELCOME_ENABLED ? null : 't1') : replanned ? 't1' : saved.focusId ?? null, focusOpen: false, sessionMin: saved.sessionMin ?? 45,
+    focusId: fresh ? (WELCOME_ENABLED ? null : 't1') : replanned ? 't1' : saved.focusId ?? null, focusOpen: false, running: true, sessionMin: saved.sessionMin ?? 45,
     remaining: (fresh && !WELCOME_ENABLED) || replanned ? SEED_REMAINING : (saved.sessionMin ?? 45) * 60,
     addTask: (t) => { const task: Task = { group: 'none', effort: 30, done: false, ...t, id: 'u' + Date.now() }; save((s) => ({ tasks: [...s.tasks, task] })); return task },
     updateTask: (id, p) => save(patch(id, (t) => ({ ...t, ...p }))),
@@ -129,8 +130,9 @@ export const useTend = create<State>((set, get) => {
     })),
     openFocus: (id) => save((s) => ({
       ...patch(id, (t) => ({ ...t, date: todayIso(), done: false }))(s),
-      focusId: id, focusOpen: true, remaining: s.focusId === id ? s.remaining : s.sessionMin * 60,
+      focusId: id, focusOpen: true, running: true, remaining: s.focusId === id ? s.remaining : s.sessionMin * 60,
     })),
+    setRunning: (running) => set({ running }),
     closeFocus: () => set({ focusOpen: false }),
     tick: () => set((s) => ({ remaining: Math.max(0, s.remaining - 1) })),
     applyChoice: (id, c) => save((s) => {

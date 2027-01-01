@@ -6,6 +6,15 @@ A calm daily planner. Tend helps you pick a few things that fit today, see them 
 
 It is a front-end prototype built from the [Tend Figma file](https://www.figma.com/design/mSV0x8byNCx4aUGLm6HpNG/Tend). Everything runs in the browser and is stored in `localStorage`; there is no account or backend.
 
+## Mobile and desktop
+
+Every visit starts with a splash showing the Tend logo.
+
+- **On a phone** (or any window narrower than 1100px) it is a quick splash, then the mobile app.
+- **On a desktop-sized window** it asks whether to continue in **desktop mode** or **mobile mode**. Desktop mode is the laptop layout from Figma: a sidebar, a wide Today with a live focus pane, Week, and a Month grid. Mobile mode shows the phone-sized app in a phone-shaped frame. Your choice is remembered, and you can switch any time in Settings. `Ctrl K` / `⌘K` opens Capture in desktop mode.
+
+Desktop Plan, Reflect, Profile and Settings reuse the mobile screens inside the desktop shell, because the Figma file has no laptop designs for them yet.
+
 ## What you can do
 
 - **Today**: pick the tasks that fit, see them as Focus cards or on an hour-by-hour Timeline, and watch the day's capacity bar. Drag a timeline task to change its time.
@@ -37,14 +46,16 @@ npm run preview   # serve the production build locally
 
 ```
 src/
-  App.tsx            app shell, layout switching
+  App.tsx            splash, then the desktop or mobile app
+  MobileApp.tsx      the phone layout (tab bar, sheets)
+  desktop/           the desktop layout: sidebar, Today, Week, Month, focus pane
   tokens.css         design tokens taken from the Figma variables
   app.css            component and screen styles
   components/        shared UI: cards, chips, sheets, tab bar, icons
-  screens/           Today, Plan, Month, Reflect, Profile, Settings, Welcome
+  screens/           Splash, Today, Plan, Month, Reflect, Profile, Settings, Welcome
   state/store.ts     zustand store: tasks, dates, capacity, settings (persisted)
-  lib/               small helpers
-public/              icons, brand marks and favicon
+  lib/               layout choice (shell.ts) and small helpers
+public/              icons, brand marks, favicon and desktop assets (logo, plant doodle)
 ```
 
 State lives in one zustand store and is saved to `localStorage` (key `tend-demo-3`). Tasks have real dates (`YYYY-MM-DD`), an optional start time, effort in minutes and a group.

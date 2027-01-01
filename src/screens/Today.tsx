@@ -60,7 +60,7 @@ export default function Today({ onProfile, onAdd }: { onProfile: () => void; onA
 }
 
 const T0 = 9 * 60, T1 = 18 * 60, PX = 72 / 60 // 72px per hour
-function Timeline({ day, tasks, onOpen }: { day: string; tasks: TaskView[]; onOpen: (t: TaskView) => void }) {
+export function Timeline({ day, tasks, onOpen }: { day: string; tasks: TaskView[]; onOpen: (t: TaskView) => void }) {
   const remaining = useTend((s) => s.remaining), updateTask = useTend((s) => s.updateTask)
   const isToday = day === iso(new Date())
   const nowM = (() => { const d = new Date(); return d.getHours() * 60 + d.getMinutes() })()

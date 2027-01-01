@@ -1,6 +1,11 @@
+import { useEffect } from 'react'
 import type { ReactNode } from 'react'
 import { IconCheck } from './Icons'
 export function Sheet({ children, onClose, label, full }: { children: ReactNode; onClose: () => void; label: string; full?: boolean }) {
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
+    window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k)
+  }, [onClose])
   return (
     <div className="scrim" onClick={onClose}>
       <div className={`sheet ${full ? 'sheet-full' : ''}`} role="dialog" aria-modal="true" aria-label={label} onClick={(e) => e.stopPropagation()}>

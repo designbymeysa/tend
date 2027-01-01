@@ -3,6 +3,7 @@ import { CapacitySlider, GroupChips, SettingsRow, TopBar } from '../components/u
 import { IconChevronLeft, IconGear } from '../components/Icons'
 import { Sheet, SheetHeader } from '../components/Sheet'
 import { Settings as S, WELCOME_ENABLED, effortLabel, fmtDur, useTend } from '../state/store'
+import { useCanDesktop, useShell } from '../lib/shell'
 
 const next = <T,>(list: T[], cur: T) => list[(list.indexOf(cur) + 1) % list.length]
 const WORK = ['MON–FRI · 9–18', 'MON–FRI · 8–17', 'MON–FRI · 10–19', 'MON–SAT · 9–15']
@@ -43,9 +44,10 @@ export function Profile({ onBack, onSettings }: { onBack: () => void; onSettings
   )
 }
 
-export function Settings({ onBack }: { onBack: () => void }) {
+export function Settings({ onBack, backLabel = 'Profile' }: { onBack: () => void; backLabel?: string }) {
   const { settings, setSetting, sessionMin, setSessionMin, reset, tasks, mode, leaveScenario } = useTend()
   const [note, setNote] = useState('')
+  const canDesktop = useCanDesktop(), { layout, setLayout } = useShell()
   const tog = (k: 'reduceMotion' | 'showTimer' | 'holdNotifications' | 'morningPrompt') => ({ on: settings[k], onChange: (v: boolean) => setSetting(k, v) })
   const exportCsv = () => {
     const q = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`
@@ -57,7 +59,7 @@ export function Settings({ onBack }: { onBack: () => void }) {
   const label = (t: string) => <span className="label-mono" style={{ color: 'var(--text-secondary)' }}>{t}</span>
   return (
     <div className="page">
-      <TopBar label="Profile" onBack={onBack} />
+      <TopBar label={backLabel} onBack={onBack} />
       <h1>Settings</h1>
       <section className="group">
         {label('APPEARANCE')}
@@ -66,6 +68,12 @@ export function Settings({ onBack }: { onBack: () => void }) {
         </div>
         <div className="scard"><SettingsRow label="Reduce motion" helper="Removes non-essential animation" toggle={tog('reduceMotion')} /></div>
       </section>
+      {canDesktop && (
+        <section className="group">
+          {label('LAYOUT')}
+          <div className="scard"><SettingsRow label="Layout" helper={layout === 'desktop' ? 'Desktop mode: sidebar and wide screens' : 'Mobile mode: the phone-sized app in a frame'} value={layout === 'desktop' ? 'DESKTOP' : 'MOBILE'} onClick={() => setLayout(layout === 'desktop' ? 'mobile' : 'desktop')} /></div>
+        </section>
+      )}
       <section className="group">
         {label('FOCUS')}
         <div className="scard">
