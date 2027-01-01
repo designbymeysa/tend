@@ -40,7 +40,7 @@ export default function FocusPane({ onStop, onStart }: { onStop: () => void; onS
       {task ? (
         <div className="d-controls">
           <button className="d-ghost" onClick={() => { setRunning(false); onStop() }}>Stop here</button>
-          <button className="d-round" onClick={() => setRunning(!running)} aria-label={running ? 'Pause' : 'Resume'}>{running ? <IconPause size={20} /> : <IconPlay size={20} />}</button>
+          <button className="d-round" onClick={() => { if (running) { setRunning(false); onStop() } else setRunning(true) }} aria-label={running ? 'Pause' : 'Resume'}>{running ? <IconPause size={20} /> : <IconPlay size={20} />}</button>
           <button className="d-ghost" onClick={() => toggleDone(task.id)}><IconCheck size={20} /> Done</button>
         </div>
       ) : next ? (
