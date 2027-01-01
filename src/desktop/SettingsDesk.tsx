@@ -7,7 +7,7 @@ import { Settings as S, WELCOME_ENABLED, effortLabel, fmtDur, useTend } from '..
 
 /** Profile and settings as one wide page: who you are and your rhythm on the left, preferences on the right. */
 export default function SettingsDesk() {
-  const { settings, setSetting, sessionMin, setSessionMin, capacityMin, setCapacity, reset, tasks, mode, leaveScenario } = useTend()
+  const { settings, setSetting, sessionMin, setSessionMin, capacityMin, setCapacity, reset, tasks, mode, leaveScenario, replayOnboarding } = useTend()
   const canDesktop = useCanDesktop(), { layout, setLayout } = useShell()
   const [cap, setCap] = useState(false)
   const [note, setNote] = useState('')
@@ -50,6 +50,7 @@ export default function SettingsDesk() {
           </section>
           <section className="group">{label('DATA')}
             <div className="scard">
+              <SettingsRow label="Show onboarding" onClick={replayOnboarding} />
               {mode === 'demo' && <SettingsRow label="Reset demo data" onClick={() => { reset(); setNote('The sample week is back.') }} />}
               <SettingsRow label="Export my tasks" onClick={() => { downloadTasksCsv(tasks); setNote('Saved as tend-tasks.csv.') }} />
               {WELCOME_ENABLED && <SettingsRow label="Switch scenario" onClick={leaveScenario} />}

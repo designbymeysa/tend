@@ -50,7 +50,7 @@ export function Profile({ onBack, onSettings }: { onBack: () => void; onSettings
 }
 
 export function Settings({ onBack, backLabel = 'Profile' }: { onBack: () => void; backLabel?: string }) {
-  const { settings, setSetting, sessionMin, setSessionMin, reset, tasks, mode, leaveScenario } = useTend()
+  const { settings, setSetting, sessionMin, setSessionMin, reset, tasks, mode, leaveScenario, replayOnboarding } = useTend()
   const [note, setNote] = useState('')
   const canDesktop = useCanDesktop(), { layout, setLayout } = useShell()
   const tog = (k: 'reduceMotion' | 'showTimer' | 'holdNotifications' | 'morningPrompt') => ({ on: settings[k], onChange: (v: boolean) => setSetting(k, v) })
@@ -90,6 +90,7 @@ export function Settings({ onBack, backLabel = 'Profile' }: { onBack: () => void
       <section className="group">
         {label('DATA')}
         <div className="scard">
+          <SettingsRow label="Show onboarding" onClick={replayOnboarding} />
           {mode === 'demo' && <SettingsRow label="Reset demo data" onClick={() => { reset(); setNote('The sample week is back.') }} />}
           <SettingsRow label="Export my tasks" onClick={exportCsv} />
           {WELCOME_ENABLED && <SettingsRow label="Switch scenario" onClick={leaveScenario} />}
