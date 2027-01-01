@@ -81,7 +81,7 @@ export default function WeekDesk({ onProfile, onOpenDay }: { onProfile: () => vo
 
       <footer className="d-weekfoot">
         <button className="footnote muted" onClick={() => setTray(!tray)} aria-expanded={tray}>
-          {saved.length} more {saved.length === 1 ? 'task is' : 'tasks are'} saved for later, unplanned and out of sight. Drag one onto a day when it fits. {saved.length > 0 && <u>{tray ? 'Hide them' : 'Show them'}</u>}
+          {saved.length === 0 ? 'Nothing is saved for later. Anything you add without a day will wait here.' : <>{saved.length} more {saved.length === 1 ? 'task is' : 'tasks are'} saved for later, unplanned and out of sight. Drag one onto a day when it fits. <u>{tray ? 'Hide them' : 'Show them'}</u></>}
         </button>
         <span className="label-mono">NO AUTOMATIC ROLLOVER · YOU CHOOSE WHAT CARRIES OVER</span>
       </footer>

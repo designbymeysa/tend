@@ -122,3 +122,7 @@
 .d-center{display:grid;place-items:center}
 .d-card{position:relative;width:420px;height:min(844px,calc(100dvh - 48px));overflow:hidden;border-radius:32px;background:var(--bg-canvas);box-shadow:0 0 0 1px var(--border-subtle),0 24px 64px rgba(27,26,25,.14)}
 .d-card>*{height:100%}
+
+/* narrow desktop windows */
+.d-ghost{white-space:nowrap}
+@media (max-width:1240px){.d-controls{gap:14px}.d-focus{padding:24px 20px}}
